@@ -1,22 +1,42 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using PeluqueriaCanina.Models;
 using PeluqueriaCanina.Data;
 
+[Authorize(Roles = "Cliente,Empleado")]
 public class TurnosController : Controller
 {
     private readonly PeluqueriaContext _context;
+    private readonly UserManager<ApplicationUser> _userManager;
 
-    public TurnosController(PeluqueriaContext context)
+    public TurnosController(
+        PeluqueriaContext context,
+        UserManager<ApplicationUser> userManager)
     {
         _context = context;
+        _userManager = userManager;
     }
 
     // GET: Turnos
     public async Task<IActionResult> Index()
     {
-        var turnos = await _context.Turnos
+        var consulta = _context.Turnos.AsQueryable();
+
+        if (!User.IsInRole("Empleado"))
+        {
+            var cliente = await ObtenerClienteActualAsync();
+            if (cliente == null)
+            {
+                return Forbid();
+            }
+
+            consulta = consulta.Where(t => t.ClienteId == cliente.Id);
+        }
+
+        var turnos = await consulta
             .Include(t => t.Cliente)
             .Include(t => t.Mascota)
             .Include(t => t.Empleado)
@@ -33,7 +53,19 @@ public class TurnosController : Controller
             return NotFound();
         }
 
-        var turno = await _context.Turnos
+        var consulta = _context.Turnos.AsQueryable();
+        if (!User.IsInRole("Empleado"))
+        {
+            var cliente = await ObtenerClienteActualAsync();
+            if (cliente == null)
+            {
+                return Forbid();
+            }
+
+            consulta = consulta.Where(t => t.ClienteId == cliente.Id);
+        }
+
+        var turno = await consulta
             .Include(t => t.Cliente)
             .Include(t => t.Mascota)
             .Include(t => t.Empleado)
@@ -50,6 +82,11 @@ public class TurnosController : Controller
     // GET: Turnos/Create
     public async Task<IActionResult> Create()
     {
+        if (!User.IsInRole("Empleado") && await ObtenerClienteActualAsync() == null)
+        {
+            return Forbid();
+        }
+
         await CargarDesplegablesConFiltro();
         return View();
     }
@@ -60,23 +97,28 @@ public class TurnosController : Controller
     public async Task<IActionResult> Create([Bind("IdTurno,FechaHora,ClienteId,MascotaId,EmpleadoId,Estado,Tipo")] Turno turno)
     {
         bool esEmpleado = User.IsInRole("Empleado");
+        Cliente? clienteActual = null;
 
         if (!esEmpleado)
         {
-            var emailUsuario = User.Identity?.Name;
-            var clienteLogueado = await _context.Personas
-                .OfType<Cliente>()
-                .FirstOrDefaultAsync(c => c.Email == emailUsuario);
-
-            if (clienteLogueado != null)
+            clienteActual = await ObtenerClienteActualAsync();
+            if (clienteActual == null)
             {
-                turno.ClienteId = clienteLogueado.Id;
+                return Forbid();
             }
 
+            turno.ClienteId = clienteActual.Id;
             turno.Estado = EstadoTurno.Pendiente;
 
             ModelState.Remove("Estado");
             ModelState.Remove("ClienteId");
+        }
+
+        var clienteSeleccionado = await _context.Clientes.FindAsync(turno.ClienteId);
+        var mascotaSeleccionada = await _context.Mascotas.FindAsync(turno.MascotaId);
+        if (clienteSeleccionado == null || mascotaSeleccionada == null || mascotaSeleccionada.ClienteId != turno.ClienteId)
+        {
+            ModelState.AddModelError("MascotaId", "La mascota seleccionada no pertenece al cliente indicado.");
         }
 
         // =========================================================
@@ -162,7 +204,19 @@ public class TurnosController : Controller
             return NotFound();
         }
 
-        var turno = await _context.Turnos.FindAsync(idturno);
+        var consulta = _context.Turnos.AsQueryable();
+        if (!User.IsInRole("Empleado"))
+        {
+            var cliente = await ObtenerClienteActualAsync();
+            if (cliente == null)
+            {
+                return Forbid();
+            }
+
+            consulta = consulta.Where(t => t.ClienteId == cliente.Id);
+        }
+
+        var turno = await consulta.FirstOrDefaultAsync(t => t.IdTurno == idturno);
         if (turno == null)
         {
             return NotFound();
@@ -181,13 +235,37 @@ public class TurnosController : Controller
             return NotFound();
         }
 
+        var turnoExistente = await _context.Turnos.FindAsync(turno.IdTurno);
+        if (turnoExistente == null)
+        {
+            return NotFound();
+        }
+
         bool esEmpleado = User.IsInRole("Empleado");
         if (!esEmpleado)
         {
-            // Si es cliente, no puede modificar el estado del turno
+            var cliente = await ObtenerClienteActualAsync();
+            if (cliente == null)
+            {
+                return Forbid();
+            }
+
+            if (turnoExistente.ClienteId != cliente.Id)
+            {
+                return NotFound();
+            }
+
+            turno.ClienteId = turnoExistente.ClienteId;
+            turno.Estado = turnoExistente.Estado;
             ModelState.Remove("Estado");
-            // También removemos ClienteId del validador ya que viene directo del input hidden
             ModelState.Remove("ClienteId");
+        }
+
+        var clienteSeleccionado = await _context.Clientes.FindAsync(turno.ClienteId);
+        var mascotaSeleccionada = await _context.Mascotas.FindAsync(turno.MascotaId);
+        if (clienteSeleccionado == null || mascotaSeleccionada == null || mascotaSeleccionada.ClienteId != turno.ClienteId)
+        {
+            ModelState.AddModelError("MascotaId", "La mascota seleccionada no pertenece al cliente indicado.");
         }
 
         // =================================================================
@@ -257,7 +335,17 @@ public class TurnosController : Controller
         {
             try
             {
-                _context.Update(turno);
+                turnoExistente.FechaHora = turno.FechaHora;
+                turnoExistente.MascotaId = turno.MascotaId;
+                turnoExistente.EmpleadoId = turno.EmpleadoId;
+                turnoExistente.Tipo = turno.Tipo;
+
+                if (esEmpleado)
+                {
+                    turnoExistente.ClienteId = turno.ClienteId;
+                    turnoExistente.Estado = turno.Estado;
+                }
+
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
@@ -287,7 +375,19 @@ public class TurnosController : Controller
             return NotFound();
         }
 
-        var turno = await _context.Turnos
+        var consulta = _context.Turnos.AsQueryable();
+        if (!User.IsInRole("Empleado"))
+        {
+            var cliente = await ObtenerClienteActualAsync();
+            if (cliente == null)
+            {
+                return Forbid();
+            }
+
+            consulta = consulta.Where(t => t.ClienteId == cliente.Id);
+        }
+
+        var turno = await consulta
             .Include(t => t.Cliente)
             .Include(t => t.Mascota)
             .Include(t => t.Empleado)
@@ -306,12 +406,30 @@ public class TurnosController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? idturno)
     {
-        var turno = await _context.Turnos.FindAsync(idturno);
-        if (turno != null)
+        if (idturno == null)
         {
-            _context.Turnos.Remove(turno);
+            return NotFound();
         }
 
+        var consulta = _context.Turnos.AsQueryable();
+        if (!User.IsInRole("Empleado"))
+        {
+            var cliente = await ObtenerClienteActualAsync();
+            if (cliente == null)
+            {
+                return Forbid();
+            }
+
+            consulta = consulta.Where(t => t.ClienteId == cliente.Id);
+        }
+
+        var turno = await consulta.FirstOrDefaultAsync(t => t.IdTurno == idturno);
+        if (turno == null)
+        {
+            return NotFound();
+        }
+
+        _context.Turnos.Remove(turno);
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
@@ -340,6 +458,17 @@ public class TurnosController : Controller
     // MÉTODOS AUXILIARES PRIVADOS
     // =========================================================
 
+    private async Task<Cliente?> ObtenerClienteActualAsync()
+    {
+        var usuario = await _userManager.GetUserAsync(User);
+        if (usuario?.PersonaId == null)
+        {
+            return null;
+        }
+
+        return await _context.Clientes.FindAsync(usuario.PersonaId.Value);
+    }
+
     private bool TurnoExists(int? idturno)
     {
         return _context.Turnos.Any(e => e.IdTurno == idturno);
@@ -349,7 +478,6 @@ public class TurnosController : Controller
     private async Task CargarDesplegablesConFiltro(Turno turno = null)
     {
         bool esEmpleado = User.IsInRole("Empleado");
-        var emailUsuario = User.Identity?.Name;
 
         if (esEmpleado)
         {
@@ -359,16 +487,19 @@ public class TurnosController : Controller
         }
         else
         {
-            var clienteLogueado = await _context.Personas
-                .OfType<Cliente>()
-                .Include(c => c.Mascotas)
-                .FirstOrDefaultAsync(c => c.Email == emailUsuario);
+            var clienteLogueado = await ObtenerClienteActualAsync();
 
-            int clienteId = clienteLogueado?.Id ?? 0;
+            ViewData["ClienteId"] = new SelectList(
+                new[] { clienteLogueado }.Where(c => c != null),
+                "Id",
+                "Apellido",
+                clienteLogueado?.Id);
 
-            ViewData["ClienteId"] = new SelectList(new[] { clienteLogueado }.Where(c => c != null), "Id", "Apellido", clienteId);
-
-            var mascotasDelCliente = clienteLogueado?.Mascotas ?? new List<Mascota>();
+            var mascotasDelCliente = clienteLogueado == null
+                ? new List<Mascota>()
+                : await _context.Mascotas
+                    .Where(m => m.ClienteId == clienteLogueado.Id)
+                    .ToListAsync();
             ViewData["MascotaId"] = new SelectList(mascotasDelCliente, "Id", "Nombre", turno?.MascotaId);
         }
 

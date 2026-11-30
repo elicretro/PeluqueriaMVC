@@ -88,11 +88,12 @@ namespace PeluqueriaCanina.Controllers
         [HttpGet]
         public IActionResult Register(string userType = null)
         {
-            if (!string.IsNullOrEmpty(userType) && (userType != "Cliente" && userType != "Empleado"))
+            if (!string.IsNullOrEmpty(userType) && userType != "Cliente")
             {
-                return BadRequest("Tipo de usuario inválido.");
+                return BadRequest("El registro público solo está disponible para clientes.");
             }
-            ViewData["UserType"] = userType;
+
+            ViewData["UserType"] = "Cliente";
             return View();
         }
 
@@ -109,11 +110,11 @@ namespace PeluqueriaCanina.Controllers
             string confirmPassword,
             string userType)
         {
-            ViewData["UserType"] = userType;
+            ViewData["UserType"] = "Cliente";
 
-            if (string.IsNullOrEmpty(userType) || (userType != "Cliente" && userType != "Empleado"))
+            if (userType != "Cliente")
             {
-                ModelState.AddModelError(string.Empty, "Tipo de usuario inválido.");
+                ModelState.AddModelError(string.Empty, "El registro público solo está disponible para clientes.");
                 return View();
             }
 

@@ -4,12 +4,13 @@
     ViewData["Title"] = "Editar Turno";
 }
 
-<div class="container mt-4">
-    <div class="card shadow-sm">
-        <div class="card-header bg-primary text-white">
-            <h3 class="mb-0">Editar Turno</h3>
-        </div>
-        <div class="card-body">
+<div class="page-header mb-4">
+    <h1>Editar Turno</h1>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-xl-10">
+        <div class="form-card">
             <form asp-action="Edit">
                 <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
@@ -17,7 +18,7 @@
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label asp-for="FechaHora" class="form-label fw-bold">Horario del Turno</label>
+                        <label asp-for="FechaHora" class="form-label">Horario del Turno</label>
 
                         @if (Model.Estado == EstadoTurno.Pendiente)
                         {
@@ -35,7 +36,7 @@
                                    id="fechaHoraInput"
                                    value="@Model.FechaHora.ToString("yyyy-MM-ddTHH:mm")"
                                    readonly />
-                            <span class="badge bg-warning text-dark mt-2">
+                            <span class="badge bg-warning text-dark rounded-pill mt-2 px-3 py-2">
                                 No se puede reprogramar un turno con estado: @Model.Estado
                             </span>
                         }
@@ -45,7 +46,7 @@
                     @if (User.IsInRole("Empleado"))
                     {
                         <div class="col-md-6 mb-3">
-                            <label asp-for="ClienteId" class="form-label fw-bold">Cliente</label>
+                            <label asp-for="ClienteId" class="form-label">Cliente</label>
                             <select asp-for="ClienteId" class="form-select" asp-items="ViewBag.ClienteId">
                                 <option value="">-- Seleccione un Cliente --</option>
                             </select>
@@ -58,9 +59,9 @@
                     }
                 </div>
 
-                <div class="row">
+                <div class="row border-top pt-4">
                     <div class="col-md-6 mb-3">
-                        <label asp-for="MascotaId" class="form-label fw-bold">Mascota</label>
+                        <label asp-for="MascotaId" class="form-label">Mascota</label>
                         <select asp-for="MascotaId" class="form-select" asp-items="ViewBag.MascotaId">
                             <option value="">-- Seleccione una Mascota --</option>
                         </select>
@@ -68,7 +69,7 @@
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label asp-for="Tipo" class="form-label fw-bold">Tipo de Servicio</label>
+                        <label asp-for="Tipo" class="form-label">Tipo de Servicio</label>
                         <select asp-for="Tipo" id="tipoServicioSelect" class="form-select" asp-items="ViewBag.TipoServicioList">
                             <option value="">-- Seleccione el Tipo de Servicio --</option>
                         </select>
@@ -78,7 +79,7 @@
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label asp-for="EmpleadoId" class="form-label fw-bold">Empleado Asignado</label>
+                        <label asp-for="EmpleadoId" class="form-label">Empleado Asignado</label>
                         <select asp-for="EmpleadoId" id="empleadoSelect" class="form-select" asp-items="ViewBag.EmpleadoId">
                             <option value="">-- Primero elija un servicio --</option>
                         </select>
@@ -88,7 +89,7 @@
                     @if (User.IsInRole("Empleado"))
                     {
                         <div class="col-md-6 mb-3">
-                            <label asp-for="Estado" class="form-label fw-bold">Estado del Turno</label>
+                            <label asp-for="Estado" class="form-label">Estado del Turno</label>
                             <select asp-for="Estado" class="form-select" asp-items="ViewBag.EstadoTurnoList">
                                 <option value="">-- Seleccione el Estado --</option>
                             </select>
@@ -101,9 +102,9 @@
                     }
                 </div>
 
-                <div class="mt-4">
+                <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
                     <button type="submit" class="btn btn-primary px-4">Guardar Cambios</button>
-                    <a asp-action="Index" class="btn btn-secondary ms-2">Volver</a>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
                 </div>
             </form>
         </div>

@@ -1,4 +1,5 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PeluqueriaCanina.Models;
@@ -48,6 +49,7 @@ public class ProductosController : Controller
     }
 
     // GET: PRODUCTOS/Create
+    [Authorize(Roles = "Empleado")]
     public IActionResult Create()
     {
         return View();
@@ -57,6 +59,7 @@ public class ProductosController : Controller
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
+    [Authorize(Roles = "Empleado")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("Id,Nombre,Descripcion,Precio,Stock,CategoriaId")] Producto producto)
     {
@@ -70,6 +73,7 @@ public class ProductosController : Controller
     }
 
     // GET: PRODUCTOS/Edit/5
+    [Authorize(Roles = "Empleado")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -97,6 +101,7 @@ public class ProductosController : Controller
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
+    [Authorize(Roles = "Empleado")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, [Bind("Id,Nombre,Descripcion,Precio,Stock,CategoriaId")] Producto producto)
     {
@@ -129,6 +134,7 @@ public class ProductosController : Controller
     }
 
     // GET: PRODUCTOS/Delete/5
+    [Authorize(Roles = "Empleado")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -148,6 +154,7 @@ public class ProductosController : Controller
 
     // POST: PRODUCTOS/Delete/5
     [HttpPost, ActionName("Delete")]
+    [Authorize(Roles = "Empleado")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {

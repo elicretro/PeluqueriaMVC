@@ -14,7 +14,9 @@ Revisión estática de los controladores, modelos, configuración y vistas princ
 Ninguno de esos controladores declara `[Authorize]` ni se observa una política global de autorización en `StartUp.cs`. Por lo tanto, acciones de lectura y escritura como crear, editar o eliminar productos y ventas pueden quedar disponibles sin iniciar sesión. Las vistas que ocultan botones por rol no protegen las acciones del servidor.
 
 **Impacto posible:** cambios no autorizados al catálogo/inventario y acceso a ventas de otros clientes.  
-**Siguiente paso:** definir la matriz de permisos (por ejemplo, empleados para administración; clientes solo para sus compras) y aplicarla en servidor con autorización por controlador/acción; comprobar también que las consultas filtran por propietario.
+**Estado de productos:** se añadieron restricciones `[Authorize(Roles = "Empleado")]` a las acciones de alta, edición y eliminación, tanto GET como POST, y el detalle ya no muestra el enlace de edición a clientes. El catálogo y la consulta de detalles permanecen disponibles.
+
+**Pendiente para ventas:** las acciones administrativas de `VentasController` siguen necesitando autorización y filtros de propiedad. Las vistas que ocultan botones no sustituyen controles en el servidor.
 
 ### 2. Turnos accesibles sin autorización y edición sin comprobar propietario
 
@@ -84,9 +86,15 @@ La portada muestra “Welcome” y texto genérico de ASP.NET; el menú y alguna
 
 **Siguiente paso:** incluir la portada y la navegación en la primera etapa de diseño visual; mantener las rutas y condiciones de rol existentes.
 
+## Actualización — protección de turnos
+
+Se modificó `TurnosController` para requerir los roles `Cliente` o `Empleado`, filtrar listados y operaciones de consulta/edición/eliminación por el cliente autenticado y actualizar entidades cargadas desde la base, preservando `ClienteId` y `Estado` para clientes. También se valida que la mascota pertenezca al cliente asignado al turno. El registro público ahora solo crea clientes, y se retiró el enlace para auto-registrarse como empleado, ya que permitir ese rol habría eludido la separación de permisos.
+
+La compilación del proyecto pasó. No se ejecutaron pruebas HTTP con cuentas de distintos roles. Las cuentas con rol `Empleado` creadas antes de este cambio requieren revisión administrativa; no se desactivaron automáticamente para no bloquear empleados legítimos.
+
 ## Validación pendiente
 
-- Ejecutar pruebas de autorización para usuario anónimo, cliente propietario, cliente no propietario y empleado.
+- Ejecutar pruebas de autorización para usuario anónimo, cliente propietario, cliente no propietario y empleado; incluir intentos de alterar `ClienteId`, `Estado` y seleccionar mascotas de otro cliente.
 - Probar fallos entre creación de persona/usuario y entre guardado de venta/descuento de stock.
 - Probar carrito con stock cero, con stock agotado después de agregar y con compras concurrentes.
-- La revisión de este documento fue estática; no se afirma que estos escenarios se hayan ejecutado.
+- La revisión original fue estática; la corrección de turnos se compiló, pero esos escenarios no se afirman como probados.
