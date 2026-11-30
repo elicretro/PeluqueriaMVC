@@ -1,57 +1,144 @@
 @model IEnumerable<PeluqueriaCanina.Models.Persona>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Personas";
 }
 
-<h1>Listado de Personas</h1>
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
 
-<p>
-    <a asp-action="Create" class="btn btn-primary">Create New</a>
-</p>
+    <div>
+        <h1 class="mb-1">Personas</h1>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Nombre</th>
-            <th>Apellido</th>
-            <th>Correo Electrónico</th>
-            <th>DNI / Documento</th>
-            <th>Teléfono de Contacto</th>
-            <th>Rol / Tipo</th> <!-- 👈 Agregamos esta cabecera y sacamos NombreCompleto -->
-            <th>Acciones</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
-                <td>@Html.DisplayFor(modelItem => item.Apellido)</td>
-                <td>@Html.DisplayFor(modelItem => item.Email)</td>
-                <td>@Html.DisplayFor(modelItem => item.Dni)</td>
-                <td>@Html.DisplayFor(modelItem => item.Telefono)</td>
-                <td>
-                    <!-- 👈 El truco mágico: Evaluamos qué clase heredada es -->
-                    @if (item is PeluqueriaCanina.Models.Cliente)
+        <p class="text-muted mb-0">
+            Administración de clientes y empleados registrados.
+        </p>
+    </div>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Nueva Persona
+    </a>
+
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No hay personas registradas.
+    </div>
+}
+else
+{
+    <div class="card border-0 shadow-sm">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Persona</th>
+                        <th>Email</th>
+                        <th>DNI</th>
+                        <th>Teléfono</th>
+                        <th>Tipo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
                     {
-                        <span class="badge bg-info text-dark">Cliente</span>
+                        <tr>
+
+                            <td>
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <div class="persona-avatar">
+                                        👤
+                                    </div>
+
+                                    <div>
+                                        <div class="fw-semibold">
+                                            @item.Apellido, @item.Nombre
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                @item.Email
+                            </td>
+
+                            <td>
+                                @item.Dni
+                            </td>
+
+                            <td>
+                                @item.Telefono
+                            </td>
+
+                            <td>
+
+                                @if (item is PeluqueriaCanina.Models.Cliente)
+                                {
+                                    <span class="badge bg-info text-dark">
+                                        Cliente
+                                    </span>
+                                }
+                                else if (item is PeluqueriaCanina.Models.Empleado)
+                                {
+                                    <span class="badge bg-success">
+                                        Empleado
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Persona
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-outline-primary btn-sm">
+                                        Ver
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-outline-warning btn-sm">
+                                        Editar
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-outline-danger btn-sm">
+                                        Eliminar
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
                     }
-                    else if (item is PeluqueriaCanina.Models.Empleado)
-                    {
-                        <span class="badge bg-success text-white">Empleado</span>
-                    }
-                    else
-                    {
-                        <span class="badge bg-secondary text-white">Persona</span>
-                    }
-                </td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a> |
-                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+}

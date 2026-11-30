@@ -4,7 +4,17 @@
     ViewData["Title"] = "Detalles de Persona";
 }
 
-<div class="container mt-4">
+<div class="page-header mb-4">
+
+    <h1>Detalle de Persona</h1>
+
+    <p class="text-muted">
+        Información registrada del cliente o empleado.
+    </p>
+
+</div>
+
+<div class="container">
     <div class="card shadow-sm mb-4">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <h3 class="mb-0">Detalles de la Persona</h3>
@@ -13,6 +23,19 @@
             </span>
         </div>
         <div class="card-body">
+            <div class="text-center mb-4">
+
+ <div class="text-center mb-4">
+
+            <div class="persona-avatar mx-auto mb-3">
+                👤
+            </div>
+
+            <h3 class="mb-0">
+                @Model.Apellido, @Model.Nombre
+            </h3>
+
+        </div>
             <dl class="row fs-6 mb-0">
                 <dt class="col-sm-3 fw-bold text-secondary">Nombre</dt>
                 <dd class="col-sm-9">@Model.Nombre</dd>
@@ -44,8 +67,13 @@
             </dl>
         </div>
         <div class="card-footer bg-light d-flex justify-content-end">
-            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Editar Datos</a>
-            <a asp-action="Index" class="btn btn-secondary ms-2">Volver al Listado</a>
+        <a asp-action="Edit"
+           asp-route-id="@Model?.Id"
+           class="btn btn-primary">
+            Editar Datos
+        </a>
+        <a asp-action="Index"
+           class="btn btn-outline-secondary ms-2">Volver al Listado</a>
         </div>
     </div>
 
@@ -58,7 +86,9 @@
                     + Agregar Mascota
                 </a>
             </div>
-            <div class="card-body p-0">
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
                 @if (cliente.Mascotas != null && cliente.Mascotas.Any())
                 {
                     <table class="table table-striped table-hover align-middle mb-0">
@@ -87,7 +117,7 @@
                                                asp-action="Edit"
                                                asp-route-id="@mascota.Id"
                                                asp-route-idCliente="@Model.Id"
-                                               class="btn btn-sm btn-outline-warning">
+                                               class="btn btn-sm btn-outline-danger">
                                                 Editar
                                             </a>
                                             <a asp-controller="Mascotas"
@@ -113,5 +143,6 @@
                 }
             </div>
         </div>
+    </div>
     }
 </div>

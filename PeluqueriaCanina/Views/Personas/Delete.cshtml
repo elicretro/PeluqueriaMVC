@@ -4,32 +4,155 @@
     ViewData["Title"] = "Eliminar Persona";
 }
 
-<h1>Eliminar</h1>
-<h3>¿Estás seguro de que querés eliminar a esta persona?</h3>
+<div class="page-header mb-4">
 
-<div>
-    <h4>Persona</h4>
-    <hr />
+    <h1>Eliminar Persona</h1>
 
-    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+    <p class="text-muted">
+        Esta acción no se puede deshacer.
+    </p>
 
-    <dl class="row">
-        <dt class="col-sm-2">Nombre</dt>
-        <dd class="col-sm-10">@Html.DisplayFor(model => model.Nombre)</dd>
+</div>
 
-        <dt class="col-sm-2">Apellido</dt>
-        <dd class="col-sm-10">@Html.DisplayFor(model => model.Apellido)</dd>
+<div class="row justify-content-center">
 
-        <dt class="col-sm-2">DNI / Documento</dt>
-        <dd class="col-sm-10">@Html.DisplayFor(model => model.Dni)</dd>
+    <div class="col-lg-8">
 
-        <dt class="col-sm-2">Correo Electrónico</dt>
-        <dd class="col-sm-10">@Html.DisplayFor(model => model.Email)</dd>
-    </dl>
+        <div class="card border-danger shadow-sm">
 
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="Id" />
-        <button type="submit" class="btn btn-danger">Eliminar Definitivamente</button> |
-        <a asp-action="Index" class="btn btn-secondary">Volver al Listado</a>
-    </form>
+            <div class="card-header bg-danger text-white">
+
+                <h4 class="mb-0">
+                    ¿Estás seguro de que querés eliminar esta persona?
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="text-center mb-4">
+
+                    <div class="persona-avatar mx-auto mb-3">
+                        👤
+                    </div>
+
+                    <h3 class="mb-0">
+                        @Model.Apellido, @Model.Nombre
+                    </h3>
+
+                </div>
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <hr />
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Nombre</strong>
+
+                        <div class="text-muted">
+                            @Model.Nombre
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Apellido</strong>
+
+                        <div class="text-muted">
+                            @Model.Apellido
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>DNI / Documento</strong>
+
+                        <div class="text-muted">
+                            @Model.Dni
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Correo Electrónico</strong>
+
+                        <div class="text-muted">
+                            @Model.Email
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Teléfono</strong>
+
+                        <div class="text-muted">
+                            @Model.Telefono
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Tipo</strong>
+
+                        <div>
+
+                            @if (Model is PeluqueriaCanina.Models.Empleado)
+                            {
+                                <span class="badge bg-success">
+                                    Empleado
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-info text-dark">
+                                    Cliente
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer bg-light">
+
+                <form asp-action="Delete">
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="d-flex gap-2 justify-content-end">
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            Confirmar Eliminación
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            Cancelar
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>

@@ -1,68 +1,37 @@
 @model PeluqueriaCanina.Models.Turno
 
 @{
-    ViewData["Title"] = "Detalles del Turno";
+    ViewData["Title"] = "Detalle del Turno";
 }
 
-<div class="container mt-4">
-    <div class="card border-info mb-4">
-        <div class="card-header bg-info text-white">
-            <h3 class="mb-0">Detalles del Turno</h3>
-        </div>
-        <div class="card-body">
-            <h4 class="card-title text-muted">Información Completa</h4>
-            <hr />
+<div class="page-header mb-4">
 
-            <!-- Un solo dl row limpio y con la sintaxis HTML corregida -->
-            <dl class="row fs-6">
-                <dt class="col-sm-3 fw-bold text-secondary">Horario del Turno</dt>
-                <dd class="col-sm-9">
-                    @Model.FechaHora.ToString("dd/MM/yyyy HH:mm") hs
-                </dd>
+    <h1>Detalle del Turno</h1>
 
-                <dt class="col-sm-3 fw-bold text-secondary">Cliente</dt>
-                <dd class="col-sm-9">
-                    @if (Model.Cliente != null)
-                    {
-                        <span>@Model.Cliente.Apellido, @Model.Cliente.Nombre</span>
-                    }
-                    else
-                    {
-                        <span class="text-muted">No asignado</span>
-                    }
-                </dd>
+    <p class="text-muted">
+        Información completa del turno registrado.
+    </p>
 
-                <dt class="col-sm-3 fw-bold text-secondary">Mascota</dt>
-                <dd class="col-sm-9">
-                    @if (Model.Mascota != null)
-                    {
-                        <span>@Model.Mascota.Nombre</span>
-                    }
-                    else
-                    {
-                        <span class="text-muted">No asignada</span>
-                    }
-                </dd>
+</div>
 
-                <dt class="col-sm-3 fw-bold text-secondary">Tipo de Servicio</dt>
-                <dd class="col-sm-9">
-                    <span class="badge bg-info text-dark">@Model.Tipo</span>
-                </dd>
+<div class="row justify-content-center">
 
-                <dt class="col-sm-3 fw-bold text-secondary">Empleado Asignado</dt>
-                <dd class="col-sm-9">
-                    @if (Model.Empleado != null)
-                    {
-                        <span>@Model.Empleado.Apellido, @Model.Empleado.Nombre</span>
-                    }
-                    else
-                    {
-                        <span class="text-muted">Sin asignar</span>
-                    }
-                </dd>
+    <div class="col-lg-10">
 
-                <dt class="col-sm-3 fw-bold text-secondary">Estado</dt>
-                <dd class="col-sm-9">
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <div class="text-center mb-4">
+
+                    <div class="mascota-avatar-lg mx-auto mb-3">
+                        📅
+                    </div>
+
+                    <h3 class="mb-1">
+                        @Model.FechaHora.ToString("dd/MM/yyyy HH:mm")
+                    </h3>
+
                     @{
                         string badgeClass = "bg-secondary";
                         string estadoStr = Model.Estado.ToString().ToLower();
@@ -84,19 +53,121 @@
                             badgeClass = "bg-dark";
                         }
                     }
-                    <span class="badge @badgeClass">@Model.Estado</span>
-                </dd>
 
-                <dt class="col-sm-3 fw-bold text-secondary">Descripción de la Cita</dt>
-                <dd class="col-sm-9">
-                    <span class="fst-italic text-muted">@Model.ResumenCita</span>
-                </dd>
-            </dl>
+                    <span class="badge @badgeClass">
+                        @Model.Estado
+                    </span>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Cliente</strong>
+
+                        <div class="text-muted">
+
+                            @if (Model.Cliente != null)
+                            {
+                                @($"{Model.Cliente.Apellido}, {Model.Cliente.Nombre}")
+                            }
+                            else
+                            {
+                                <span>Sin asignar</span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Mascota</strong>
+
+                        <div class="text-muted">
+
+                            @if (Model.Mascota != null)
+                            {
+                                @Model.Mascota.Nombre
+                            }
+                            else
+                            {
+                                <span>Sin asignar</span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Tipo de Servicio</strong>
+
+                        <div>
+                            <span class="badge bg-info text-dark">
+                                @Model.Tipo
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Empleado Asignado</strong>
+
+                        <div class="text-muted">
+
+                            @if (Model.Empleado != null)
+                            {
+                                @($"{Model.Empleado.Apellido}, {Model.Empleado.Nombre}")
+                            }
+                            else
+                            {
+                                <span>Sin asignar</span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <strong>Descripción de la Cita</strong>
+
+                    <div class="text-muted mt-2">
+                        @Model.ResumenCita
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex gap-2">
+
+                    <a asp-action="Edit"
+                       asp-route-idturno="@Model.IdTurno"
+                       class="btn btn-primary">
+                        Editar Turno
+                    </a>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Volver al Listado
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
-        <div class="card-footer bg-light d-flex justify-content-end">
-            <!-- Usamos asp-route-idturno para respetar el parámetro de tu controlador -->
-            <a asp-action="Edit" asp-route-idturno="@Model?.IdTurno" class="btn btn-warning">Editar Turno</a>
-            <a asp-action="Index" class="btn btn-secondary ms-2">Volver al Listado</a>
-        </div>
+
     </div>
+
 </div>

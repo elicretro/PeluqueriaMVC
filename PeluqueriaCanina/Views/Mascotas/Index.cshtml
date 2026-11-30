@@ -1,75 +1,139 @@
 @model IEnumerable<PeluqueriaCanina.Models.Mascota>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Mascotas";
 }
 
-<h1>Index</h1>
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Nombre)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Edad)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Tipo)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Raza)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Identificacion)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Peso)
-            </th>
-            @if (User.IsInRole("Empleado"))
-            {
-                <th>Dueño</th>
-            }
-            <th>Acciones</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.Nombre)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Edad)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Tipo)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Raza)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Identificacion)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Peso)
-            </td>
-                @if (User.IsInRole("Empleado"))
-                {
-                    <td>@item.Cliente?.Apellido, @item.Cliente?.Nombre</td>
-                }
-                <td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
+    <div>
+        <h1 class="mb-1">Mascotas</h1>
+
+        <p class="text-muted mb-0">
+            Administración y seguimiento de mascotas registradas.
+        </p>
+    </div>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Nueva Mascota
+    </a>
+
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No hay mascotas registradas.
+    </div>
 }
-    </tbody>
-</table>
+else
+{
+    <div class="card border-0 shadow-sm">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Edad</th>
+                        <th>Tipo</th>
+                        <th>Raza</th>
+                        <th>Identificación</th>
+                        <th>Peso</th>
+
+                        @if (User.IsInRole("Empleado"))
+                        {
+                            <th>Dueño</th>
+                        }
+
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <div class="mascota-avatar">
+                                        🐾
+                                    </div>
+
+                                    <strong>
+                                        @item.Nombre
+                                    </strong>
+
+                                </div>
+                            </td>
+
+                            <td>
+                                @item.Edad
+                            </td>
+
+                            <td>
+                                @item.Tipo
+                            </td>
+
+                            <td>
+                                @item.Raza
+                            </td>
+
+                            <td>
+                                @item.Identificacion
+                            </td>
+
+                            <td>
+                                @item.Peso
+                            </td>
+
+                            @if (User.IsInRole("Empleado"))
+                            {
+                                <td>
+                                    @item.Cliente?.Apellido, @item.Cliente?.Nombre
+                                </td>
+                            }
+
+                            <td>
+
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-outline-primary btn-sm">
+                                        Ver
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-outline-warning btn-sm">
+                                        Editar
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-outline-danger btn-sm">
+                                        Eliminar
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+}

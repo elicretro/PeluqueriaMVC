@@ -1,99 +1,180 @@
 @model PeluqueriaCanina.Models.Persona
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Nueva Persona";
 }
 
-<h1>Create</h1>
+<div class="page-header mb-4">
+    <h1>Nueva Persona</h1>
+    <p class="text-muted">
+        Registrá un nuevo cliente o empleado en el sistema.
+    </p>
+</div>
 
-<h4>Persona</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row justify-content-center">
 
-            <div class="form-group">
-                <label asp-for="Nombre" class="control-label"></label>
-                <input asp-for="Nombre" class="form-control" />
-                <span asp-validation-for="Nombre" class="text-danger"></span>
-            </div>
+    <div class="col-lg-8">
 
-            <div class="form-group">
-                <label asp-for="Apellido" class="control-label"></label>
-                <input asp-for="Apellido" class="form-control" />
-                <span asp-validation-for="Apellido" class="text-danger"></span>
-            </div>
+        <div class="form-card">
 
-            <div class="form-group">
-                <label asp-for="Email" class="control-label"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
+            <form asp-action="Create">
 
-            <div class="form-group">
-                <label asp-for="Dni" class="control-label"></label>
-                <input asp-for="Dni" class="form-control" />
-                <span asp-validation-for="Dni" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Telefono" class="control-label"></label>
-                <input asp-for="Telefono" class="form-control" />
-                <span asp-validation-for="Telefono" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label class="control-label">Tipo de Registro</label>
-                <select name="TipoPersona" id="selectorTipoPersona" class="form-control">
-                    <option value="Cliente">Cliente (Dueño de mascota)</option>
-                    <option value="Empleado">Empleado (Staff)</option>
-                </select>
-            </div>
-
-            <div id="contenedorCamposEmpleado" class="d-none">
-                <div class="form-group mb-3">
-                    <label class="control-label">Puesto / Cargo (Texto para llenar)</label>
-                    <input name="puestoInput" class="form-control" placeholder="Ej: Supervisor, Peluquero Jr, Recepcionista" />
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger">
                 </div>
 
-                <div class="form-group mb-3">
-                    <label class="control-label">Especialidad (Seleccionar)</label>
-                    <select name="especialidadInput" class="form-control">
-                        <option value="Peluqueria">Peluqueria</option>
-                        <option value="Veterinaria">Veterinaria</option>
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Nombre" class="form-label"></label>
+                        <input asp-for="Nombre" class="form-control" />
+                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Apellido" class="form-label"></label>
+                        <input asp-for="Apellido" class="form-control" />
+                        <span asp-validation-for="Apellido" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Dni" class="form-label"></label>
+                        <input asp-for="Dni" class="form-control" />
+                        <span asp-validation-for="Dni" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Telefono" class="form-label"></label>
+                        <input asp-for="Telefono" class="form-control" />
+                        <span asp-validation-for="Telefono" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Tipo de Registro
+                    </label>
+
+                    <select name="TipoPersona"
+                            id="selectorTipoPersona"
+                            class="form-select">
+
+                        <option value="Cliente">
+                            Cliente (Dueño de mascota)
+                        </option>
+
+                        <option value="Empleado">
+                            Empleado (Staff)
+                        </option>
+
                     </select>
+
                 </div>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+
+                <div id="contenedorCamposEmpleado"
+                     class="d-none border rounded p-3 bg-light mb-4">
+
+                    <h5 class="mb-3">
+                        Datos del Empleado
+                    </h5>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Puesto / Cargo
+                        </label>
+
+                        <input name="puestoInput"
+                               class="form-control"
+                               placeholder="Ej: Supervisor, Peluquero Jr, Recepcionista" />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Especialidad
+                        </label>
+
+                        <select name="especialidadInput"
+                                class="form-select">
+
+                            <option value="Peluqueria">
+                                Peluquería
+                            </option>
+
+                            <option value="Veterinaria">
+                                Veterinaria
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <input type="submit"
+                           value="Guardar"
+                           class="btn btn-primary" />
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
     </div>
+
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
 @section Scripts {
+
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
-        $(document).ready(function () {
-        // Cada vez que el usuario cambie el tipo de registro
-        $("#selectorTipoPersona").change(function () {
-        var seleccionado = $(this).val();
 
-        if (seleccionado === "Empleado") {
-        // Quitamos la clase 'd-none' para mostrar el bloque entero
-        $("#contenedorCamposEmpleado").removeClass("d-none");
-        } else {
-        // Añadimos 'd-none' para volverlo a ocultar si elige Cliente
-        $("#contenedorCamposEmpleado").addClass("d-none");
-        }
+        $(document).ready(function () {
+
+            function actualizarFormulario() {
+
+                var seleccionado = $("#selectorTipoPersona").val();
+
+                if (seleccionado === "Empleado") {
+                    $("#contenedorCamposEmpleado").removeClass("d-none");
+                } else {
+                    $("#contenedorCamposEmpleado").addClass("d-none");
+                }
+            }
+
+            actualizarFormulario();
+
+            $("#selectorTipoPersona").change(function () {
+                actualizarFormulario();
+            });
+
         });
-        });
+
     </script>
+
 }

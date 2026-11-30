@@ -1,8 +1,71 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero-home text-center py-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">
+            Cuidado y gestión para tus mascotas
+        </h1>
+
+        <p class="lead text-muted mb-4">
+            Administrá mascotas, consultá productos, reservá turnos y
+            gestioná tus compras desde una única plataforma.
+        </p>
+
+        <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+            <a asp-controller="Productos"
+               asp-action="Index"
+               class="btn btn-primary btn-lg">
+                Ver productos
+            </a>
+
+            <a asp-controller="Turnos"
+               asp-action="Index"
+               class="btn btn-outline-primary btn-lg">
+                Ver turnos
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <h3 class="h5">Mascotas</h3>
+                        <p class="text-muted">
+                            Consultá y administrá la información de tus mascotas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <h3 class="h5">Productos</h3>
+                        <p class="text-muted">
+                            Explorá el catálogo disponible y realizá compras.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <h3 class="h5">Turnos</h3>
+                        <p class="text-muted">
+                            Gestioná reservas y seguimiento de servicios.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

@@ -1,59 +1,124 @@
 @model PeluqueriaCanina.Models.Producto
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalle del Producto";
 }
 
-<h1>Details</h1>
+<div class="page-header mb-4">
 
-<div>
-    <h4>Producto</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nombre)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nombre)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Descripcion)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Descripcion)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Precio)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Precio)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Stock)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Stock)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Categoria)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Categoria)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PresentacionComercial)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PresentacionComercial)
-        </dd>
-    </dl>
+    <h1>Detalle del Producto</h1>
+
+    <p class="text-muted">
+        Información completa del producto seleccionado.
+    </p>
+
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="form-card">
+
+            <div class="text-center mb-4">
+
+                <div class="producto-imagen-placeholder mx-auto">
+                    🐾
+                </div>
+
+                <h2 class="mt-3 mb-0">
+                    @Model.Nombre
+                </h2>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <strong>
+                        @Html.DisplayNameFor(model => model.Categoria)
+                    </strong>
+
+                    <div class="text-muted">
+                        @Html.DisplayFor(model => model.Categoria)
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <strong>
+                        @Html.DisplayNameFor(model => model.PresentacionComercial)
+                    </strong>
+
+                    <div class="text-muted">
+                        @Html.DisplayFor(model => model.PresentacionComercial)
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <strong>
+                    @Html.DisplayNameFor(model => model.Descripcion)
+                </strong>
+
+                <div class="text-muted mt-1">
+                    @Html.DisplayFor(model => model.Descripcion)
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <strong>
+                        @Html.DisplayNameFor(model => model.Stock)
+                    </strong>
+
+                    <div class="text-muted">
+                        @Html.DisplayFor(model => model.Stock)
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <strong>
+                        Precio
+                    </strong>
+
+                    <div class="producto-precio">
+                        $@Model.Precio
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="d-flex gap-2">
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-primary">
+                    Editar
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Volver al Catálogo
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
