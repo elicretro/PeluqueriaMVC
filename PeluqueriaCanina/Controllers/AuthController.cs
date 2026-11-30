@@ -203,7 +203,7 @@ namespace PeluqueriaCanina.Controllers
                     Email = email,
                     PersonaId = persona.Id,
                     TipoUsuario = userType,
-                    IsActive = true// IsActive = userType == "Cliente" ? true : false // Empleados requieren activación
+                    IsActive = true
                 };
 
                 var result = await _userManager.CreateAsync(user, password);
@@ -221,7 +221,6 @@ namespace PeluqueriaCanina.Controllers
                     }
                     else
                     {
-                        // Para empleados, mostrar mensaje de espera
                         return RedirectToAction("RegistroExitoso");
                     }
                 }
