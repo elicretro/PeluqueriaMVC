@@ -1,54 +1,91 @@
 @model PeluqueriaCanina.Models.Venta
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Editar compra";
 }
 
-<h1>Edit</h1>
+<div class="page-header mb-4">
+    <h1>Editar compra</h1>
+    <p class="text-muted mb-0">Actualizá los datos administrativos de la compra.</p>
+</div>
 
-<h4>Venta</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="Fecha" class="control-label"></label>
-                <input asp-for="Fecha" class="form-control" />
-                <span asp-validation-for="Fecha" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Cliente" class="control-label"></label>
-                <input asp-for="Cliente" class="form-control" />
-                <span asp-validation-for="Cliente" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Detalle" class="control-label"></label>
-                <input asp-for="Detalle" class="form-control" />
-                <span asp-validation-for="Detalle" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Total" class="control-label"></label>
-                <input asp-for="Total" class="form-control" />
-                <span asp-validation-for="Total" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MetodoPago" class="control-label"></label>
-                <input asp-for="MetodoPago" class="form-control" />
-                <span asp-validation-for="MetodoPago" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+<div class="row justify-content-center">
+    <div class="col-xl-10">
+        <div class="form-card">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="border rounded p-3 bg-light mb-4">
+                    <h2 class="h5 mb-2">Compra #@Model.Id</h2>
+                    <p class="mb-0">
+                        <strong>Cliente:</strong>
+                        @(Model.Cliente == null ? "Sin cliente" : $"{Model.Cliente.Nombre} {Model.Cliente.Apellido}")
+                    </p>
+                </div>
+
+                <h2 class="h5 mb-3">Productos comprados</h2>
+                @if (Model.Detalle.Any())
+                {
+                    <div class="table-responsive mb-4">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Cantidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Detalle)
+                                {
+                                    <tr>
+                                        <td>@(item.Producto?.Nombre ?? "Producto no disponible")</td>
+                                        <td>@item.Cantidad</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-4">La compra no tiene productos asociados.</p>
+                }
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Fecha" class="form-label">Fecha de compra</label>
+                        <input asp-for="Fecha" type="datetime-local" class="form-control"
+                               value="@Model.Fecha.ToString("yyyy-MM-ddTHH:mm")" />
+                        <span asp-validation-for="Fecha" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Total" class="form-label">Total</label>
+                        <input asp-for="Total" type="number" min="0" step="0.01" class="form-control" />
+                        <span asp-validation-for="Total" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="MetodoPago" class="form-label">Método de pago</label>
+                        <select asp-for="MetodoPago" class="form-select"
+                                asp-items="Html.GetEnumSelectList<PeluqueriaCanina.Models.MetodoDePago>()">
+                        </select>
+                        <span asp-validation-for="MetodoPago" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Volver a ventas</a>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

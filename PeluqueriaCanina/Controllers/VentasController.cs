@@ -19,7 +19,8 @@ public class VentasController : Controller
     }
 
     // GET: VENTAS
-    public async Task<IActionResult> Index()    
+    [Authorize(Roles = "Empleado")]
+    public async Task<IActionResult> Index()
     {
         // return View(await _context.Ventas.ToListAsync());
 
@@ -34,6 +35,7 @@ public class VentasController : Controller
     }
 
     // GET: VENTAS/Details/5
+    [Authorize(Roles = "Cliente,Empleado")]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -53,10 +55,20 @@ public class VentasController : Controller
             return NotFound();
         }
 
+        if (!User.IsInRole("Empleado"))
+        {
+            var usuario = await _userManager.GetUserAsync(User);
+            if (usuario?.PersonaId == null || venta.Cliente?.Id != usuario.PersonaId.Value)
+            {
+                return NotFound();
+            }
+        }
+
         return View(venta);
     }
 
     // GET: VENTAS/Create
+    [Authorize(Roles = "Empleado")]
     public IActionResult Create()
     {
         return View();
@@ -65,6 +77,7 @@ public class VentasController : Controller
     // POST: VENTAS/Create
 
     [HttpPost]
+    [Authorize(Roles = "Empleado")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("Id,Fecha,Cliente,Detalle,Total,MetodoPago")] Venta venta)
     {
@@ -78,6 +91,7 @@ public class VentasController : Controller
     }
 
     // GET: VENTAS/Edit/5
+    [Authorize(Roles = "Empleado")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -85,7 +99,11 @@ public class VentasController : Controller
             return NotFound();
         }
 
-        var venta = await _context.Ventas.FindAsync(id);
+        var venta = await _context.Ventas
+            .Include(v => v.Cliente)
+            .Include(v => v.Detalle)
+                .ThenInclude(d => d.Producto)
+            .FirstOrDefaultAsync(v => v.Id == id);
         if (venta == null)
         {
             return NotFound();
@@ -96,38 +114,49 @@ public class VentasController : Controller
     // POST: VENTAS/Edit/5
 
     [HttpPost]
+    [Authorize(Roles = "Empleado")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Fecha,Cliente,Detalle,Total,MetodoPago")] Venta venta)
+    public async Task<IActionResult> Edit(int? id, [Bind("Id,Fecha,Total,MetodoPago")] Venta venta)
     {
         if (id != venta.Id)
         {
             return NotFound();
         }
 
-        if (ModelState.IsValid)
+        var ventaExistente = await _context.Ventas.FindAsync(id);
+        if (ventaExistente == null)
         {
-            try
-            {
-                _context.Update(venta);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!VentaExists(venta.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            return RedirectToAction(nameof(Index));
+            return NotFound();
         }
-        return View(venta);
+
+        if (venta.Total < 0)
+        {
+            ModelState.AddModelError(nameof(venta.Total), "El total no puede ser negativo.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            var ventaParaVista = await _context.Ventas
+                .Include(v => v.Cliente)
+                .Include(v => v.Detalle)
+                    .ThenInclude(d => d.Producto)
+                .FirstAsync(v => v.Id == id);
+            ventaParaVista.Fecha = venta.Fecha;
+            ventaParaVista.Total = venta.Total;
+            ventaParaVista.MetodoPago = venta.MetodoPago;
+            return View(ventaParaVista);
+        }
+
+        ventaExistente.Fecha = venta.Fecha;
+        ventaExistente.Total = venta.Total;
+        ventaExistente.MetodoPago = venta.MetodoPago;
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Index));
     }
 
     // GET: VENTAS/Delete/5
+    [Authorize(Roles = "Empleado")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -147,6 +176,7 @@ public class VentasController : Controller
 
     // POST: VENTAS/Delete/5
     [HttpPost, ActionName("Delete")]
+    [Authorize(Roles = "Empleado")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
@@ -160,6 +190,7 @@ public class VentasController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Cliente")]
     public IActionResult Checkout()
     {
         var carrito = HttpContext.Session
@@ -168,6 +199,7 @@ public class VentasController : Controller
 
         return View(carrito);
     }
+
     [Authorize(Roles = "Cliente")]
     public async Task<IActionResult> MisCompras()
     {
@@ -189,7 +221,10 @@ public class VentasController : Controller
     {
         return _context.Ventas.Any(e => e.Id == id);
     }
+
     [HttpPost]
+    [Authorize(Roles = "Cliente")]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> ConfirmarCompra(MetodoDePago metodoPago)
     {
         var carrito = HttpContext.Session
@@ -272,6 +307,12 @@ public class VentasController : Controller
 
         HttpContext.Session.Remove("Carrito");
 
-        return RedirectToAction(nameof(Index));
+        return RedirectToAction(nameof(CompraRealizada));
+    }
+
+    [Authorize(Roles = "Cliente")]
+    public IActionResult CompraRealizada()
+    {
+        return View();
     }
 }

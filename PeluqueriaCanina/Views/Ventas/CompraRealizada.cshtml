@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Compra realizada";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body p-4 p-md-5">
+                <div class="display-1 text-success mb-3" aria-hidden="true">✓</div>
+                <h1 class="h3 mb-3">¡Compra realizada!</h1>
+                <p class="text-muted mb-4">
+                    Tu compra se registró correctamente. En unos segundos volverás a Mis Compras.
+                </p>
+                <a asp-controller="Ventas" asp-action="MisCompras" class="btn btn-primary">
+                    Ir a Mis Compras ahora
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.setTimeout(function () {
+            window.location.replace('@Url.Action("MisCompras", "Ventas")');
+        }, 4000);
+    </script>
+}

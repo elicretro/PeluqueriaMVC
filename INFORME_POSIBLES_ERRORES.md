@@ -16,7 +16,7 @@ Ninguno de esos controladores declara `[Authorize]` ni se observa una política 
 **Impacto posible:** cambios no autorizados al catálogo/inventario y acceso a ventas de otros clientes.  
 **Estado de productos:** se añadieron restricciones `[Authorize(Roles = "Empleado")]` a las acciones de alta, edición y eliminación, tanto GET como POST, y el detalle ya no muestra el enlace de edición a clientes. El catálogo y la consulta de detalles permanecen disponibles.
 
-**Pendiente para ventas:** las acciones administrativas de `VentasController` siguen necesitando autorización y filtros de propiedad. Las vistas que ocultan botones no sustituyen controles en el servidor.
+**Estado de ventas:** `Index`, `Create`, `Edit` y `Delete` requieren el rol `Empleado` en servidor. `Details` permite clientes y empleados, pero a cada cliente solo le muestra su propia compra. El menú de empleados incluye acceso a `Ventas`; la edición permite actualizar fecha, total y método de pago, preservando cliente y productos comprados. `MisCompras` y checkout se mantienen para clientes; luego de confirmar, la aplicación muestra la compra realizada y vuelve a `MisCompras`.
 
 ### 2. Turnos accesibles sin autorización y edición sin comprobar propietario
 
