@@ -21,6 +21,11 @@
 
 </div>
 
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success" role="alert">@mensaje</div>
+}
+
 @if (!Model.Any())
 {
     <div class="alert alert-info">
@@ -120,6 +125,15 @@ else
                                        class="btn btn-outline-warning btn-sm">
                                         Editar
                                     </a>
+
+                                    @if (item is PeluqueriaCanina.Models.Cliente)
+                                    {
+                                        <a asp-action="PromoverEmpleado"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-outline-success btn-sm">
+                                            Registrar como empleado
+                                        </a>
+                                    }
 
                                     <a asp-action="Delete"
                                        asp-route-id="@item.Id"

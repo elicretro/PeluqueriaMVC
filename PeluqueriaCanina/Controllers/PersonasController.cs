@@ -1,19 +1,23 @@
 
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PeluqueriaCanina.Models;
 using PeluqueriaCanina.Data;
+using PeluqueriaCanina.ViewModels;
 
 [Authorize]
 [Authorize(Roles = "Empleado")]
 public class PersonasController : Controller
 {
     private readonly PeluqueriaContext _context;
+    private readonly UserManager<ApplicationUser> _userManager;
 
-    public PersonasController(PeluqueriaContext context)
+    public PersonasController(PeluqueriaContext context, UserManager<ApplicationUser> userManager)
     {
         _context = context;
+        _userManager = userManager;
     }
 
     // GET: PERSONAS
@@ -115,115 +119,201 @@ public class PersonasController : Controller
     }
 
     // POST: PERSONAS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(
-     int id,
-     [Bind("Id,Nombre,Apellido,Dni,Telefono,Email")] Persona persona,
-     string TipoPersona,
-     string puestoInput,
-     string especialidadInput)
+        int id,
+        [Bind("Id,Nombre,Apellido,Dni,Telefono,Email")] Persona persona,
+        string? puestoInput,
+        string? especialidadInput)
     {
         if (id != persona.Id)
         {
             return NotFound();
         }
 
-        if (ModelState.IsValid)
+        var personaEnDb = await _context.Personas.FindAsync(id);
+        if (personaEnDb == null)
         {
-            try
+            return NotFound();
+        }
+
+        TipoPuesto puesto = default;
+        TipoServicio especialidad = default;
+        if (personaEnDb is Empleado)
+        {
+            if (!Enum.TryParse(puestoInput, true, out puesto) || !Enum.IsDefined(puesto))
             {
-                var personaEnDb = await _context.Personas.FindAsync(id);
-                if (personaEnDb == null)
-                {
-                    return NotFound();
-                }
-
-                bool esActualmenteCliente = personaEnDb is Cliente;
-                bool quiereSerEmpleado = TipoPersona == "Empleado";
-
-                // Si hay un CAMBIO DE ROL (Mutación)
-                if ((esActualmenteCliente && quiereSerEmpleado) || (!esActualmenteCliente && !quiereSerEmpleado))
-                {
-                    _context.Personas.Remove(personaEnDb);
-                    await _context.SaveChangesAsync();
-
-                    Persona nuevaPersona;
-                    if (quiereSerEmpleado)
-                    {
-                        TipoServicio especialidadConvertida;
-                        if (!Enum.TryParse(especialidadInput, out especialidadConvertida))
-                        {
-                            especialidadConvertida = TipoServicio.Peluqueria;
-                        }
-
-                        nuevaPersona = new Empleado
-                        {
-                            Id = id,
-                            Nombre = persona.Nombre,
-                            Apellido = persona.Apellido,
-                            Dni = persona.Dni,
-                            Telefono = persona.Telefono,
-                            Email = persona.Email,
-                            Puesto = TipoPuesto.Peluquero,
-                            Especialidad = especialidadConvertida
-                        };
-                    }
-                    else
-                    {
-                        nuevaPersona = new Cliente
-                        {
-                            Id = id,
-                            Nombre = persona.Nombre,
-                            Apellido = persona.Apellido,
-                            Dni = persona.Dni,
-                            Telefono = persona.Telefono,
-                            Email = persona.Email
-                        };
-                    }
-
-                    _context.Personas.Add(nuevaPersona);
-                }
-                else
-                {
-                    // Si NO cambió el rol, actualizamos los datos comunes
-                    personaEnDb.Nombre = persona.Nombre;
-                    personaEnDb.Apellido = persona.Apellido;
-                    personaEnDb.Dni = persona.Dni;
-                    personaEnDb.Telefono = persona.Telefono;
-                    personaEnDb.Email = persona.Email;
-
-                    // Si se mantiene como empleado, actualizamos sus campos específicos
-                    if (personaEnDb is Empleado empleadoEnDb)
-                    {
-                        empleadoEnDb.Puesto = TipoPuesto.Peluquero;
-
-                        TipoServicio especialidadConvertida;
-                        if (Enum.TryParse(especialidadInput, out especialidadConvertida))
-                        {
-                            empleadoEnDb.Especialidad = especialidadConvertida;
-                        }
-                    }
-                }
-
-                await _context.SaveChangesAsync();
+                ModelState.AddModelError(nameof(Empleado.Puesto), "Seleccioná un puesto válido.");
             }
-            catch (DbUpdateConcurrencyException)
+            if (!Enum.TryParse(especialidadInput, true, out especialidad) || !Enum.IsDefined(especialidad))
             {
-                if (!PersonaExists(persona.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
+                ModelState.AddModelError(nameof(Empleado.Especialidad), "Seleccioná una especialidad válida.");
             }
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(personaEnDb);
+        }
+
+        personaEnDb.Nombre = persona.Nombre;
+        personaEnDb.Apellido = persona.Apellido;
+        personaEnDb.Dni = persona.Dni;
+        personaEnDb.Telefono = persona.Telefono;
+        personaEnDb.Email = persona.Email;
+
+        if (personaEnDb is Empleado empleado)
+        {
+            empleado.Puesto = puesto;
+            empleado.Especialidad = especialidad;
+        }
+
+        await _context.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
+    }
+
+    // GET: Personas/PromoverEmpleado/5
+    public async Task<IActionResult> PromoverEmpleado(int? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var cliente = await _context.Clientes.FindAsync(id);
+        if (cliente == null)
+        {
+            return NotFound();
+        }
+
+        if (await _context.Empleados.AnyAsync(empleado => empleado.Dni == cliente.Dni))
+        {
+            TempData["Mensaje"] = "Ya existe un registro de empleado con el DNI de este cliente.";
             return RedirectToAction(nameof(Index));
         }
-        return View(persona);
+
+        var tieneCuenta = await _context.Users.AnyAsync(user => user.PersonaId == cliente.Id);
+        return View(CrearModeloPromocion(cliente, tieneCuenta));
+    }
+
+    // POST: Personas/PromoverEmpleado/5
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> PromoverEmpleado(int id, PromoverEmpleadoViewModel model)
+    {
+        var cliente = await _context.Clientes.FindAsync(id);
+        if (cliente == null)
+        {
+            return NotFound();
+        }
+
+        if (await _context.Empleados.AnyAsync(empleado => empleado.Dni == cliente.Dni))
+        {
+            TempData["Mensaje"] = "Ya existe un registro de empleado con el DNI de este cliente.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        var usuarios = await _context.Users.Where(user => user.PersonaId == cliente.Id).ToListAsync();
+        if (!Enum.IsDefined(model.Puesto))
+        {
+            ModelState.AddModelError(nameof(model.Puesto), "Seleccioná un puesto válido.");
+        }
+        if (!Enum.IsDefined(model.Especialidad))
+        {
+            ModelState.AddModelError(nameof(model.Especialidad), "Seleccioná una especialidad válida.");
+        }
+        if (usuarios.Count > 1)
+        {
+            ModelState.AddModelError(string.Empty, "No se puede cambiar el acceso porque hay varias cuentas vinculadas a este cliente.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(CrearModeloPromocion(cliente, usuarios.Count == 1, model));
+        }
+
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+        var empleado = new Empleado
+        {
+            Nombre = cliente.Nombre,
+            Apellido = cliente.Apellido,
+            Email = cliente.Email,
+            Dni = cliente.Dni,
+            Telefono = cliente.Telefono,
+            Legajo = (await _context.Empleados.MaxAsync(persona => (int?)persona.Legajo) ?? 0) + 1,
+            Puesto = model.Puesto,
+            Especialidad = model.Especialidad,
+            Sueldo = model.Sueldo
+        };
+
+        _context.Empleados.Add(empleado);
+        await _context.SaveChangesAsync();
+
+        if (usuarios.Count == 1)
+        {
+            var usuario = usuarios[0];
+            var roles = await _userManager.GetRolesAsync(usuario);
+
+            usuario.PersonaId = empleado.Id;
+            usuario.TipoUsuario = "Empleado";
+            var actualizarUsuario = await _userManager.UpdateAsync(usuario);
+            if (!actualizarUsuario.Succeeded)
+            {
+                ModelState.AddModelError(string.Empty, string.Join(" ", actualizarUsuario.Errors.Select(error => error.Description)));
+                await transaction.RollbackAsync();
+                return View(CrearModeloPromocion(cliente, true, model));
+            }
+
+            if (roles.Contains("Cliente"))
+            {
+                var quitarRolCliente = await _userManager.RemoveFromRoleAsync(usuario, "Cliente");
+                if (!quitarRolCliente.Succeeded)
+                {
+                    ModelState.AddModelError(string.Empty, string.Join(" ", quitarRolCliente.Errors.Select(error => error.Description)));
+                    await transaction.RollbackAsync();
+                    return View(CrearModeloPromocion(cliente, true, model));
+                }
+            }
+
+            if (!roles.Contains("Empleado"))
+            {
+                var agregarRolEmpleado = await _userManager.AddToRoleAsync(usuario, "Empleado");
+                if (!agregarRolEmpleado.Succeeded)
+                {
+                    ModelState.AddModelError(string.Empty, string.Join(" ", agregarRolEmpleado.Errors.Select(error => error.Description)));
+                    await transaction.RollbackAsync();
+                    return View(CrearModeloPromocion(cliente, true, model));
+                }
+            }
+
+            var actualizarSelloSeguridad = await _userManager.UpdateSecurityStampAsync(usuario);
+            if (!actualizarSelloSeguridad.Succeeded)
+            {
+                ModelState.AddModelError(string.Empty, string.Join(" ", actualizarSelloSeguridad.Errors.Select(error => error.Description)));
+                await transaction.RollbackAsync();
+                return View(CrearModeloPromocion(cliente, true, model));
+            }
+        }
+
+        await transaction.CommitAsync();
+        TempData["Mensaje"] = usuarios.Count == 1
+            ? "El cliente ahora tiene un registro de empleado y su cuenta de acceso fue actualizada. Deberá iniciar sesión nuevamente."
+            : "Se creó el registro de empleado. El registro de cliente y sus datos asociados se conservaron; no había una cuenta de acceso vinculada.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    private PromoverEmpleadoViewModel CrearModeloPromocion(
+        Cliente cliente,
+        bool tieneCuenta,
+        PromoverEmpleadoViewModel? model = null)
+    {
+        ViewBag.PersonaId = cliente.Id;
+        model ??= new PromoverEmpleadoViewModel();
+        model.NombreCompleto = cliente.NombreCompleto;
+        model.Email = cliente.Email;
+        model.TieneCuenta = tieneCuenta;
+        return model;
     }
 
     // GET: Personas/Delete/5
