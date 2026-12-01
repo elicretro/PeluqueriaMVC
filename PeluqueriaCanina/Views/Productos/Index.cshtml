@@ -28,7 +28,7 @@
 }
 else
 {
-    <div class="row g-4">
+    <div class="row g-4 justify-content-center">
 
         @foreach (var item in Model)
         {
@@ -36,9 +36,9 @@ else
 
                 <div class="card producto-card h-100">
 
-                    <div class="producto-imagen-placeholder">
-                        🐾
-                    </div>
+                    <img src="~/images/productos/@(item.Nombre.ToLower()).png"
+                         alt="@item.Nombre"
+                         class="producto-imagen" />
 
                     <div class="card-body d-flex flex-column">
 

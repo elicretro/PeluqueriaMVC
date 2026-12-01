@@ -1,83 +1,161 @@
 @model PeluqueriaCanina.Models.Venta
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalle de Venta";
 }
 
-<h1>Details</h1>
+<div class="page-header mb-4">
 
-<div>
-    <h4>Venta</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Fecha)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Fecha)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Cliente)
-        </dt>
-        <dd class = "col-sm-10">
-        @Model.Cliente?.Nombre @Model.Cliente?.Apellido
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Detalle)
-        </dt>
-        <dd class = "col-sm-10">
-    @(Model.Detalle?.Count ?? 0) producto(s)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Total)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Total)
-        </dd>
-    </dl>
+    <h1>Detalle de Venta</h1>
 
-<h4>Productos Comprados</h4>
+    <p class="text-muted">
+        Información completa de la compra realizada.
+    </p>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Producto</th>
-            <th>Cantidad</th>
-            <th>Subtotal</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model.Detalle)
-        {
-            <tr>
-                <td>@item.Producto.Nombre</td>
-                <td>@item.Cantidad</td>
-                <td>$@item.Subtotal</td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MetodoPago)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MetodoPago)
-        </dd>
-    </dl>
 </div>
-<div>
-    @if (User.IsInRole("Empleado"))
-    {
-        <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a>
-        <text> | </text>
-        <a asp-action="Index">Back to List</a>
-    }
-    else
-    {
-        <a asp-action="MisCompras">Volver a mis compras</a>
-    }
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-10">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <div class="text-center mb-4">
+
+                    <h3 class="mb-1">
+                        Venta #@Model.Id
+                    </h3>
+
+                    <span class="badge bg-secondary">
+                        @Model.MetodoPago
+                    </span>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Fecha</strong>
+
+                        <div class="text-muted">
+                            @Model.Fecha.ToString("dd/MM/yyyy HH:mm")
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Total</strong>
+
+                        <div class="producto-precio">
+                            $@Model.Total
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Cliente</strong>
+
+                        <div class="text-muted">
+
+                            @(Model.Cliente != null
+                                ? $"{Model.Cliente.Nombre} {Model.Cliente.Apellido}"
+                                : "Sin cliente")
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>Productos Comprados</strong>
+
+                        <div class="text-muted">
+                            @(Model.Detalle?.Count ?? 0) producto(s)
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <h4 class="mb-3">
+                    Productos de la Compra
+                </h4>
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model.Detalle)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @item.Producto.Nombre
+                                    </td>
+
+                                    <td>
+                                        @item.Cantidad
+                                    </td>
+
+                                    <td>
+                                        $@item.Subtotal
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+
+                    @if (User.IsInRole("Empleado"))
+                    {
+                        <a asp-action="Edit"
+                           asp-route-id="@Model.Id"
+                           class="btn btn-primary">
+                            Editar
+                        </a>
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            Volver al Listado
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-action="MisCompras"
+                           class="btn btn-outline-secondary">
+                            Volver a Mis Compras
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>

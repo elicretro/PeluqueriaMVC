@@ -1,11 +1,13 @@
 :root {
-    --content-width: 1200px;
-    --color-primary: #2563eb;
-    --color-primary-dark: #1d4ed8;
-    --color-background: #f8fafc;
-    --color-surface: #ffffff;
-    --color-text: #1f2937;
-    --color-muted: #6b7280;
+    --color-primary: #D496A7;
+    --color-primary-dark: #BB7F91;
+    --color-background: #F8F5F5;
+    --color-surface: #FFFFFF;
+    --color-text: #2F2A38;
+    --color-muted: #6E667A;
+    --color-soft: #F1DEDE;
+    --color-dark: #5D576B;
+    --color-focus: #D496A7;
     --radius-md: 12px;
     --radius-lg: 20px;
     --shadow-sm: 0 2px 8px rgba(0,0,0,.08);
@@ -17,7 +19,7 @@ html {
     min-height: 100%;
 }
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem rgba(212, 150, 167, .45);
 }
 
 html {
@@ -40,21 +42,26 @@ body {
   text-align: start;
 }
 .navbar {
-    background: white !important;
+    background: #ffffff !important;
+    border-bottom: 3px solid var(--color-soft);
     box-shadow: var(--shadow-sm);
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
 }
 
 .navbar-brand {
-    color: var(--color-primary) !important;
+    color: var(--color-dark) !important;
     font-weight: 700;
+    font-size: 1.25rem;
 }
 
 .nav-link {
+    color: var(--color-dark) !important;
     font-weight: 500;
-    transition: color 0.2s ease;
+    transition: all .2s ease;
 }
+
+    .nav-link:hover {
+        color: var(--color-primary) !important;
+    }
 
     .nav-link:hover {
         color: var(--color-primary) !important;
@@ -62,8 +69,7 @@ body {
     .nav-link:focus,
     .btn:focus,
     .form-control:focus {
-        --color-focus: #93c5fd;
-        outline: 3px solid var(--color-focus);
+        outline: 3px solid var(--color-primary);
         outline-offset: 2px;
     }
 .page-header {
@@ -71,72 +77,97 @@ body {
 }
 
 .producto-card {
+    max-width: 280px;
+    margin: 0 auto;
     border: none;
     border-radius: var(--radius-md);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 
     .producto-card:hover {
         transform: translateY(-4px);
         box-shadow: var(--shadow-md);
     }
-
-.producto-imagen-placeholder {
-    height: 220px;
-    background: #eef2ff;
+.producto-imagen-detalle {
+    width: 200px;
+    height: 200px;
+    background: var(--color-soft);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 4rem;
+    border-radius: var(--radius-md);
 }
-
+.producto-imagen-placeholder {
+    width: 120px;
+    height: 120px;
+    margin: 1rem auto 0;
+    background: var(--color-soft);
+    color: var(--color-dark);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+.producto-card {
+    max-width: 350px;
+    margin: 0 auto;
+}
+.producto-card .d-flex {
+    justify-content: center;
+}
+.producto-card .card-body {
+    text-align: center;
+}
 .producto-precio {
     font-size: 1.25rem;
     font-weight: 700;
-    color: var(--color-primary);
+    color: var(--color-dark);
 }
 
 .card {
     border-radius: var(--radius-md);
 }
+
+.checkout-total {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.card-header {
+    border-bottom: 1px solid #e5e7eb;
+}
 .producto-mini-placeholder {
     width: 60px;
     height: 60px;
-    background: #eef2ff;
+    background: var(--color-soft);
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
 }
-
+.producto-card .card-body {
+    text-align: center;
+    padding: 1rem;
+}
 .table-responsive {
     border-radius: var(--radius-md);
 }
 
 .table thead {
-    background-color: #f8fafc;
+    background-color: var(--color-soft);
 }
 
 .table th {
     font-weight: 600;
 }
 
-.card {
-    border-radius: var(--radius-md);
 
-    .checkout-total {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--color-primary);
-    }
-
-    .card-header {
-        border-bottom: 1px solid #e5e7eb;
-    }
-}
 .table thead {
     background-color: #f8fafc;
 }
@@ -152,7 +183,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #eef2ff;
+    background: var(--color-soft);
     border-radius: 50%;
     font-size: 1.25rem;
 }
@@ -175,6 +206,7 @@ body {
         .form-card .form-control:focus,
         .form-card .form-select:focus {
             border-color: var(--color-primary);
+            box-shadow: 0 0 0 .25rem rgba(212,150,167,.25);
         }
 .mascota-avatar-lg {
     width: 100px;
@@ -182,7 +214,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #eef2ff;
+    background: var(--color-soft);
     border-radius: 50%;
     font-size: 3rem;
 }
@@ -192,7 +224,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #eef2ff;
+    background: var(--color-soft);
+    color: var(--color-dark);
     border-radius: 50%;
     font-size: 1.25rem;
 }
@@ -227,7 +260,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #eef2ff;
+    background: var(--color-soft);
     border-radius: 50%;
     font-size: 1.25rem;
 }
@@ -238,7 +271,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #eef2ff;
+    background: var(--color-soft);
     border-radius: 50%;
     font-size: 1.25rem;
 }
@@ -249,18 +282,12 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #eef2ff;
+    background: var(--color-soft);
     border-radius: 50%;
     font-size: 3rem;
 }
 
-.producto-card {
-    border: none;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    transition: transform .2s ease, box-shadow .2s ease;
-}
+
 
     .producto-card:hover {
         transform: translateY(-4px);
@@ -269,7 +296,7 @@ body {
 
 .producto-imagen-placeholder {
     height: 220px;
-    background: #eef2ff;
+    background: var(--color-soft);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -279,6 +306,7 @@ body {
 .producto-mini-placeholder {
     width: 60px;
     height: 60px;
+    background: var(--color-soft);
     background: #eef2ff;
     display: flex;
     align-items: center;
@@ -293,11 +321,7 @@ body {
     color: var(--color-primary);
 }
 
-.checkout-total {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-primary);
-}
+
 
 .card-header {
     border-bottom: 1px solid #e5e7eb;
@@ -317,15 +341,74 @@ body {
 
     .form-control:focus,
     .form-select:focus {
-        box-shadow: 0 0 0 0.25rem rgba(37, 99, 235, 0.15);
+        box-shadow: 0 0 0 0.25rem rgba(212,150,167,.25);
     }
 .producto-imagen-placeholder {
     width: 200px;
     height: 200px;
-    background: #eef2ff;
+    background: var(--color-soft);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 4rem;
     border-radius: var(--radius-md);
+}
+.navbar-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+.hero-home {
+    background: linear-gradient( 180deg, var(--color-soft) 0%, var(--color-background) 100% );
+    border-radius: var(--radius-lg);
+    padding: 5rem 2rem;
+    box-shadow: var(--shadow-sm);
+}
+h1,
+h2,
+h3 {
+    color: var(--color-dark);
+}
+.btn-primary {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+}
+
+    .btn-primary:hover {
+        background-color: var(--color-primary-dark) !important;
+        border-color: var(--color-primary-dark) !important;
+    }
+.btn-outline-primary {
+    color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+}
+
+    .btn-outline-primary:hover {
+        background-color: var(--color-primary) !important;
+        border-color: var(--color-primary) !important;
+        color: white !important;
+    }
+.card,
+.form-card {
+    border: 1px solid var(--color-soft);
+}
+.site-footer {
+    margin-top: 5rem;
+    padding: 2rem 0;
+    background-color: var(--color-soft);
+    border-top: 1px solid rgba(93, 87, 107, .15);
+}
+
+    .site-footer p {
+        margin: 0;
+        color: var(--color-dark);
+        font-weight: 600;
+    }
+
+    .site-footer small {
+        color: var(--color-muted);
+    }
+main {
+    min-height: calc(100vh - 220px);
 }

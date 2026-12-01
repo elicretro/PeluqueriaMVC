@@ -22,9 +22,9 @@
 
             <div class="text-center mb-4">
 
-                <div class="producto-imagen-placeholder mx-auto">
-                    🐾
-                </div>
+                <img src="@Url.Content($"~/images/productos/{Model.Nombre.ToLower()}.png")"
+                     alt="@Model.Nombre"
+                     class="producto-imagen-detalle" />
 
                 <h2 class="mt-3 mb-0">
                     @Model.Nombre

@@ -13,7 +13,17 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">🐾 Peluquería Canina</a>
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <img src="~/images/logo.png"
+                         alt="Logo Peluquería Canina"
+                         class="navbar-logo" />
+
+                    <span>Peluquería Canina</span>
+
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -95,10 +105,20 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - PeluqueriaCanina- Sistema de gestión de mascotas, turnos y productos. <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="site-footer">
+
+        <div class="container text-center">
+
+            <p class="mb-1">
+                © 2026 Peluquería Canina
+            </p>
+
+            <small>
+                Sistema de gestión de mascotas, turnos y productos.
+            </small>
+
         </div>
+
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
