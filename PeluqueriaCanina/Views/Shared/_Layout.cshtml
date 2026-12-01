@@ -65,6 +65,11 @@
                             @if (User.IsInRole("Cliente"))
                             {
                                 <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Carritos" asp-action="Index">
+                                        Mi carrito
+                                    </a>
+                                </li>
+                                <li class="nav-item">
                                     <a class="nav-link text-dark" asp-controller="Ventas" asp-action="MisCompras">
                                         Mis Compras
                                     </a>

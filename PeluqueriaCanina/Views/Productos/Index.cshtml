@@ -20,6 +20,11 @@
     }
 </div>
 
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-warning" role="alert">@error</div>
+}
+
 @if (!Model.Any())
 {
     <div class="alert alert-info">
@@ -74,12 +79,36 @@ else
 
                             @if (User.IsInRole("Cliente"))
                             {
-                                <a asp-controller="Carritos"
-                                   asp-action="Agregar"
-                                   asp-route-id="@item.Id"
-                                   class="btn btn-primary w-100 mb-2">
-                                    Agregar al carrito
-                                </a>
+                                @if (item.Stock > 0)
+                                {
+                                    <form asp-controller="Carritos"
+                                          asp-action="Agregar"
+                                          asp-route-id="@item.Id"
+                                          method="post"
+                                          class="mb-2">
+                                        <label for="cantidad-@item.Id" class="form-label">Cantidad</label>
+                                        <div class="input-group">
+                                            <input id="cantidad-@item.Id"
+                                                   type="number"
+                                                   name="cantidad"
+                                                   value="1"
+                                                   min="1"
+                                                   max="@item.Stock"
+                                                   class="form-control"
+                                                   required />
+                                            <button type="submit" class="btn btn-primary">
+                                                Agregar al carrito
+                                            </button>
+                                        </div>
+                                        <div class="form-text">Máximo disponible: @item.Stock</div>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-secondary w-100 mb-2" disabled>
+                                        Sin stock disponible
+                                    </button>
+                                }
                             }
 
                             <div class="d-flex gap-2 flex-wrap">

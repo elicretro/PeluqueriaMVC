@@ -1,9 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using PeluqueriaCanina.Helpers;
 using PeluqueriaCanina.Models;
 using PeluqueriaCanina.Data;
+
 namespace PeluqueriaCanina.Controllers
 {
+    [Authorize(Roles = "Cliente")]
     public class CarritosController : Controller
     {
         public IActionResult Index()
@@ -21,7 +24,9 @@ namespace PeluqueriaCanina.Controllers
         {
             _context = context;
         }
-        public IActionResult Agregar(int id)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Agregar(int id, int cantidad)
         {
             var producto = _context.Productos
                 .FirstOrDefault(p => p.Id == id);
@@ -36,19 +41,27 @@ namespace PeluqueriaCanina.Controllers
                 ?? new Carrito();
 
             var itemExistente = carrito.Items
-                .FirstOrDefault(i => i.Producto.Id == id);
+                .FirstOrDefault(item => item.ProductoId == id || item.Producto?.Id == id);
+            var cantidadEnCarrito = itemExistente?.Cantidad ?? 0;
+
+            if (cantidad <= 0)
+            {
+                TempData["Error"] = "La cantidad debe ser mayor que cero.";
+                return RedirectToAction("Index", "Productos");
+            }
+
+            if (cantidadEnCarrito + cantidad > producto.Stock)
+            {
+                TempData["Error"] =
+                    $"No hay stock suficiente de {producto.Nombre}. Disponible para agregar: {Math.Max(0, producto.Stock - cantidadEnCarrito)}.";
+                return RedirectToAction("Index", "Productos");
+            }
 
             if (itemExistente != null)
             {
-                if (itemExistente.Cantidad < producto.Stock)
-                {
-                    itemExistente.Cantidad++;
-                }
-                else
-                {
-                    TempData["Error"] =
-                        $"No hay más stock disponible de {producto.Nombre}.";
-                }
+                itemExistente.Cantidad += cantidad;
+                itemExistente.Producto = producto;
+                itemExistente.ProductoId = producto.Id;
             }
             else
             {
@@ -56,7 +69,7 @@ namespace PeluqueriaCanina.Controllers
                 {
                     Producto = producto,
                     ProductoId = producto.Id,
-                    Cantidad = 1
+                    Cantidad = cantidad
                 });
             }
 
