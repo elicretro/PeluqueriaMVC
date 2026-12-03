@@ -1,348 +1,348 @@
 @model PeluqueriaCanina.Models.Turno
 
 @{
-    ViewData["Title"] = "Crear Turno";
+	ViewData["Title"] = "Crear Turno";
 }
 
 <div class="page-header mb-4">
 
-    <h1>Nuevo Turno</h1>
+	<h1>Nuevo Turno</h1>
 
-    <p class="text-muted">
-        Registrá un nuevo turno para una mascota y su propietario.
-    </p>
+	<p class="text-muted">
+		Registrá un nuevo turno para una mascota y su propietario.
+	</p>
 
 </div>
 
 <div class="row justify-content-center">
 
-    <div class="col-xl-10">
+	<div class="col-xl-10">
 
-        <div class="form-card">
+		<div class="form-card">
 
-            <form asp-action="Create">
+			<form asp-action="Create">
 
-                <div asp-validation-summary="All"
-                     class="text-danger mb-3">
-                </div>
+				<div asp-validation-summary="All"
+					 class="text-danger mb-3">
+				</div>
 
-                <div class="row">
+				<div class="row">
 
-                    <div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3">
 
-                        <label asp-for="FechaHora"
-                               class="form-label">
-                            Horario del Turno
-                        </label>
+						<label asp-for="FechaHora"
+							   class="form-label">
+							Horario del Turno
+						</label>
 
-                        <input asp-for="FechaHora"
-                               class="form-control"
-                               type="datetime-local"
-                               id="fechaHoraInput" />
+						<input asp-for="FechaHora"
+							   class="form-control"
+							   type="datetime-local"
+							   id="fechaHoraInput" />
 
-                        <span asp-validation-for="FechaHora"
-                              class="text-danger">
-                        </span>
+						<span asp-validation-for="FechaHora"
+							  class="text-danger">
+						</span>
 
-                    </div>
+					</div>
 
-                    @if (User.IsInRole("Empleado"))
-                    {
-                        <div class="col-md-6 mb-3">
+					@if (User.IsInRole("Empleado"))
+					{
+						<div class="col-md-6 mb-3">
 
-                            <label asp-for="ClienteId"
-                                   class="form-label">
-                                Cliente
-                            </label>
+							<label asp-for="ClienteId"
+								   class="form-label">
+								Cliente
+							</label>
 
-                            <select asp-for="ClienteId"
-                                    id="clienteSelect"
-                                    class="form-select"
-                                    asp-items="ViewBag.ClienteId">
+							<select asp-for="ClienteId"
+									id="clienteSelect"
+									class="form-select"
+									asp-items="ViewBag.ClienteId">
 
-                                <option value="">
-                                    -- Seleccione un Cliente --
-                                </option>
+								<option value="">
+									-- Seleccione un Cliente --
+								</option>
 
-                            </select>
+							</select>
 
-                            <span asp-validation-for="ClienteId"
-                                  class="text-danger">
-                            </span>
+							<span asp-validation-for="ClienteId"
+								  class="text-danger">
+							</span>
 
-                        </div>
-                    }
-                    else
-                    {
-                        <input type="hidden"
-                               asp-for="ClienteId"
-                               value="@(Model?.ClienteId ?? ViewBag.ClienteId?.SelectedValue)" />
-                    }
+						</div>
+					}
+					else
+					{
+						<input type="hidden"
+							   asp-for="ClienteId"
+							   value="@(Model?.ClienteId ?? ViewBag.ClienteId?.SelectedValue)" />
+					}
 
-                </div>
+				</div>
 
-                <div class="border rounded p-3 bg-light mb-4">
+				<div class="border rounded p-3 bg-light mb-4">
 
-                    <h5 class="mb-2">
-                        Información del Servicio
-                    </h5>
+					<h5 class="mb-2">
+						Información del Servicio
+					</h5>
 
-                    <p class="text-muted mb-0">
-                        Seleccioná la mascota, el tipo de servicio y el profesional asignado.
-                    </p>
+					<p class="text-muted mb-0">
+						Seleccioná la mascota, el tipo de servicio y el profesional asignado.
+					</p>
 
-                </div>
+				</div>
 
-                <div class="row">
+				<div class="row">
 
-                    <div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3">
 
-                        <label asp-for="MascotaId"
-                               class="form-label">
-                            Mascota
-                        </label>
+						<label asp-for="MascotaId"
+							   class="form-label">
+							Mascota
+						</label>
 
-                        <select asp-for="MascotaId"
-                                id="mascotaSelect"
-                                class="form-select"
-                                asp-items="ViewBag.MascotaId">
+						<select asp-for="MascotaId"
+								id="mascotaSelect"
+								class="form-select"
+								asp-items="ViewBag.MascotaId">
 
-                            <option value="">
-                                -- Seleccione una Mascota --
-                            </option>
+							<option value="">
+								-- Seleccione una Mascota --
+							</option>
 
-                        </select>
+						</select>
 
-                        <span asp-validation-for="MascotaId"
-                              class="text-danger">
-                        </span>
+						<span asp-validation-for="MascotaId"
+							  class="text-danger">
+						</span>
 
-                    </div>
+					</div>
 
-                    <div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3">
 
-                        <label asp-for="Tipo"
-                               class="form-label">
-                            Tipo de Servicio
-                        </label>
+						<label asp-for="Tipo"
+							   class="form-label">
+							Tipo de Servicio
+						</label>
 
-                        <select asp-for="Tipo"
-                                id="tipoServicioSelect"
-                                class="form-select"
-                                asp-items="ViewBag.TipoServicioList">
+						<select asp-for="Tipo"
+								id="tipoServicioSelect"
+								class="form-select"
+								asp-items="ViewBag.TipoServicioList">
 
-                            <option value="">
-                                -- Seleccione el Tipo de Servicio --
-                            </option>
+							<option value="">
+								-- Seleccione el Tipo de Servicio --
+							</option>
 
-                        </select>
+						</select>
 
-                        <span asp-validation-for="Tipo"
-                              class="text-danger">
-                        </span>
+						<span asp-validation-for="Tipo"
+							  class="text-danger">
+						</span>
 
-                    </div>
+					</div>
 
-                </div>
+				</div>
 
-                <div class="row">
+				<div class="row">
 
-                    <div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3">
 
-                        <label asp-for="EmpleadoId"
-                               class="form-label">
-                            Empleado Asignado
-                        </label>
+						<label asp-for="EmpleadoId"
+							   class="form-label">
+							Empleado Asignado
+						</label>
 
-                        <select asp-for="EmpleadoId"
-                                id="empleadoSelect"
-                                class="form-select">
+						<select asp-for="EmpleadoId"
+								id="empleadoSelect"
+								class="form-select">
 
-                            <option value="">
-                                -- Primero elija un servicio --
-                            </option>
+							<option value="">
+								-- Primero elija un servicio --
+							</option>
 
-                        </select>
+						</select>
 
-                        <span asp-validation-for="EmpleadoId"
-                              class="text-danger">
-                        </span>
+						<span asp-validation-for="EmpleadoId"
+							  class="text-danger">
+						</span>
 
-                    </div>
+					</div>
 
-                    @if (User.IsInRole("Empleado"))
-                    {
-                        <div class="col-md-6 mb-3">
+					@if (User.IsInRole("Empleado"))
+					{
+						<div class="col-md-6 mb-3">
 
-                            <label asp-for="Estado"
-                                   class="form-label">
-                                Estado del Turno
-                            </label>
+							<label asp-for="Estado"
+								   class="form-label">
+								Estado del Turno
+							</label>
 
-                            <select asp-for="Estado"
-                                    class="form-select"
-                                    asp-items="ViewBag.EstadoTurnoList">
+							<select asp-for="Estado"
+									class="form-select"
+									asp-items="ViewBag.EstadoTurnoList">
 
-                                <option value="">
-                                    -- Seleccione el Estado --
-                                </option>
+								<option value="">
+									-- Seleccione el Estado --
+								</option>
 
-                            </select>
+							</select>
 
-                            <span asp-validation-for="Estado"
-                                  class="text-danger">
-                            </span>
+							<span asp-validation-for="Estado"
+								  class="text-danger">
+							</span>
 
-                        </div>
-                    }
-                    else
-                    {
-                        <input type="hidden"
-                               asp-for="Estado"
-                               value="Pendiente" />
-                    }
+						</div>
+					}
+					else
+					{
+						<input type="hidden"
+							   asp-for="Estado"
+							   value="Pendiente" />
+					}
 
-                </div>
+				</div>
 
-                <div class="d-flex gap-2 mt-4">
+				<div class="d-flex gap-2 mt-4">
 
-                    <button type="submit"
-                            class="btn btn-primary">
-                        Guardar Turno
-                    </button>
+					<button type="submit"
+							class="btn btn-primary">
+						Guardar Turno
+					</button>
 
-                    <a asp-action="Index"
-                       class="btn btn-outline-secondary">
-                        Cancelar
-                    </a>
+					<a asp-action="Index"
+					   class="btn btn-outline-secondary">
+						Cancelar
+					</a>
 
-                </div>
+				</div>
 
-            </form>
+			</form>
 
-        </div>
+		</div>
 
-    </div>
+	</div>
 
 </div>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
 
-            const inputFecha = document.getElementById("fechaHoraInput");
-            const tipoServicioSelect = document.getElementById("tipoServicioSelect");
-            const empleadoSelect = document.getElementById("empleadoSelect");
+			const inputFecha = document.getElementById("fechaHoraInput");
+			const tipoServicioSelect = document.getElementById("tipoServicioSelect");
+			const empleadoSelect = document.getElementById("empleadoSelect");
 
-            const empleadoPreseleccionado = '@(Model?.EmpleadoId)';
+			const empleadoPreseleccionado = '@(Model?.EmpleadoId)';
 
-            async function cargarEmpleados() {
+			async function cargarEmpleados() {
 
-                const tipoServicio = tipoServicioSelect.value;
+				const tipoServicio = tipoServicioSelect.value;
 
-                if (!tipoServicio) {
-                    empleadoSelect.innerHTML =
-                        '<option value="">-- Primero elija un servicio --</option>';
-                    return;
-                }
+				if (!tipoServicio) {
+					empleadoSelect.innerHTML =
+						'<option value="">-- Primero elija un servicio --</option>';
+					return;
+				}
 
-                try {
+				try {
 
-                    const url =
-                        `/Turnos/GetEmpleadosPorServicio?tipoServicio=${tipoServicio}`;
+					const url =
+						`/Turnos/GetEmpleadosPorServicio?tipoServicio=${tipoServicio}`;
 
-                    const response = await fetch(url);
+					const response = await fetch(url);
 
-                    if (!response.ok)
-                        throw new Error("Error en la petición de empleados.");
+					if (!response.ok)
+						throw new Error("Error en la petición de empleados.");
 
-                    const empleados = await response.json();
+					const empleados = await response.json();
 
-                    empleadoSelect.innerHTML =
-                        '<option value="">-- Seleccione un Empleado --</option>';
+					empleadoSelect.innerHTML =
+						'<option value="">-- Seleccione un Empleado --</option>';
 
-                    empleados.forEach(emp => {
+					empleados.forEach(emp => {
 
-                        const option = document.createElement("option");
+						const option = document.createElement("option");
 
-                        option.value = emp.id;
-                        option.textContent = emp.nombreCompleto;
+						option.value = emp.id;
+						option.textContent = emp.nombreCompleto;
 
-                        if (empleadoPreseleccionado &&
-                            emp.id == empleadoPreseleccionado) {
-                            option.selected = true;
-                        }
+						if (empleadoPreseleccionado &&
+							emp.id == empleadoPreseleccionado) {
+							option.selected = true;
+						}
 
-                        empleadoSelect.appendChild(option);
-                    });
+						empleadoSelect.appendChild(option);
+					});
 
-                }
-                catch (error) {
-                    console.error("Error cargando los empleados:", error);
-                }
-            }
+				}
+				catch (error) {
+					console.error("Error cargando los empleados:", error);
+				}
+			}
 
-            tipoServicioSelect.addEventListener(
-                "change",
-                cargarEmpleados
-            );
+			tipoServicioSelect.addEventListener(
+				"change",
+				cargarEmpleados
+			);
 
-            if (tipoServicioSelect.value) {
-                cargarEmpleados();
-            }
+			if (tipoServicioSelect.value) {
+				cargarEmpleados();
+			}
 
-            const hoy = new Date();
+			const hoy = new Date();
 
-            const anio = hoy.getFullYear();
-            const mes = String(hoy.getMonth() + 1).padStart(2, '0');
-            const dia = String(hoy.getDate()).padStart(2, '0');
+			const anio = hoy.getFullYear();
+			const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+			const dia = String(hoy.getDate()).padStart(2, '0');
 
-            const fechaMinima =
-                `${anio}-${mes}-${dia}T00:00`;
+			const fechaMinima =
+				`${anio}-${mes}-${dia}T00:00`;
 
-            inputFecha.min = fechaMinima;
+			inputFecha.min = fechaMinima;
 
-            function validarFechaMinima() {
-                const fechaSeleccionada = inputFecha.value.slice(0, 10);
-                const fechaActual = `${anio}-${mes}-${dia}`;
-                inputFecha.setCustomValidity(
-                    fechaSeleccionada && fechaSeleccionada < fechaActual
-                        ? "La fecha del turno no puede ser anterior al día actual."
-                        : ""
-                );
-            }
+			function validarFechaMinima() {
+				const fechaSeleccionada = inputFecha.value.slice(0, 10);
+				const fechaActual = `${anio}-${mes}-${dia}`;
+				inputFecha.setCustomValidity(
+					fechaSeleccionada && fechaSeleccionada < fechaActual
+						? "La fecha del turno no puede ser anterior al día actual."
+						: ""
+				);
+			}
 
-            inputFecha.addEventListener("input", validarFechaMinima);
-            inputFecha.addEventListener("change", validarFechaMinima);
-            inputFecha.addEventListener("invalid", validarFechaMinima);
-            inputFecha.form.addEventListener("submit", validarFechaMinima);
+			inputFecha.addEventListener("input", validarFechaMinima);
+			inputFecha.addEventListener("change", validarFechaMinima);
+			inputFecha.addEventListener("invalid", validarFechaMinima);
+			inputFecha.form.addEventListener("submit", validarFechaMinima);
 
-            inputFecha.addEventListener("change", function() {
+			inputFecha.addEventListener("change", function () {
 
-                if (!this.value)
-                    return;
+				if (!this.value)
+					return;
 
-                const fechaSeleccionada =
-                    new Date(this.value);
+				const fechaSeleccionada =
+					new Date(this.value);
 
-                const hora =
-                    fechaSeleccionada.getHours();
+				const hora =
+					fechaSeleccionada.getHours();
 
-                if (hora < 8 || hora >= 19) {
+				if (hora < 8 || hora >= 19) {
 
-                    alert(
-                        "La peluquería canina atiende de 08:00 a 19:00 hs. Por favor, seleccioná un horario válido."
-                    );
+					alert(
+						"La peluquería canina atiende de 08:00 a 19:00 hs. Por favor, seleccioná un horario válido."
+					);
 
-                    this.value = "";
-                }
+					this.value = "";
+				}
 
-            });
+			});
 
-        });
-    </script>
+		});
+	</script>
 }

@@ -12,7 +12,6 @@ namespace PeluqueriaCanina.Services
             var userManager = serviceProvider.GetRequiredService<UserManager<ApplicationUser>>();
             var context = serviceProvider.GetRequiredService<PeluqueriaContext>();
 
-            // Crear roles
             string[] roleNames = { "Cliente", "Empleado", "Admin" };
             foreach (var roleName in roleNames)
             {
@@ -22,8 +21,6 @@ namespace PeluqueriaCanina.Services
                     await roleManager.CreateAsync(new IdentityRole(roleName));
                 }
             }
-
-            // Crear usuario admin por defecto (opcional)
             string adminEmail = "admin@peluqueria.com";
             var adminUser = await userManager.FindByEmailAsync(adminEmail);
 

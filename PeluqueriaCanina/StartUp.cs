@@ -24,17 +24,13 @@ namespace PeluqueriaCanina
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString("PeluqueriaContext")));
 
-            // Configurar Identity
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
             {
-                // Políticas de contraseña
                 options.Password.RequiredLength = 8;
                 options.Password.RequireDigit = true;
                 options.Password.RequireLowercase = true;
                 options.Password.RequireUppercase = true;
                 options.Password.RequireNonAlphanumeric = false;
-
-                // Configuración de usuario
                 options.User.RequireUniqueEmail = true;
                 options.SignIn.RequireConfirmedEmail = false;
                 options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
@@ -52,7 +48,6 @@ namespace PeluqueriaCanina
             });
             builder.Services.AddControllersWithViews();
 
-            // Configurar opciones de autenticación
             builder.Services.ConfigureApplicationCookie(options =>
             {
                 options.LoginPath = "/Auth/Login";
@@ -65,7 +60,6 @@ namespace PeluqueriaCanina
 
         private static void Configure(WebApplication app)
         {
-            // Configurar cultura Argentina (coma como separador decimal)
             var cultureInfo = new CultureInfo("es-AR");
             CultureInfo.DefaultThreadCurrentCulture = cultureInfo;
             CultureInfo.DefaultThreadCurrentUICulture = cultureInfo;
@@ -77,7 +71,6 @@ namespace PeluqueriaCanina
                 SupportedUICultures = new List<CultureInfo> { cultureInfo }
             };
 
-            // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
@@ -89,12 +82,9 @@ namespace PeluqueriaCanina
             app.UseRequestLocalization(localizationOptions);
             app.UseRouting();
             app.UseSession();
-            // Agregar autenticación y autorización
             app.UseAuthentication();
             app.UseAuthorization();
-
             app.MapStaticAssets();
-
             app.MapControllerRoute(
             name: "default",
             pattern: "{controller=Home}/{action=Index}/{id?}")

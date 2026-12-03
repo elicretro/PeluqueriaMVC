@@ -1,131 +1,131 @@
 @model PeluqueriaCanina.Models.Producto
 
 @{
-    ViewData["Title"] = "Eliminar Producto";
+	ViewData["Title"] = "Eliminar Producto";
 }
 
 <div class="page-header mb-4">
 
-    <h1>Eliminar Producto</h1>
+	<h1>Eliminar Producto</h1>
 
-    <p class="text-muted">
-        Esta acción no se puede deshacer.
-    </p>
+	<p class="text-muted">
+		Esta acción no se puede deshacer.
+	</p>
 
 </div>
 
 <div class="row justify-content-center">
 
-    <div class="col-lg-8">
+	<div class="col-lg-8">
 
-        <div class="card border-danger shadow-sm">
+		<div class="card border-danger shadow-sm">
 
-            <div class="card-header bg-danger text-white">
+			<div class="card-header bg-danger text-white">
 
-                <h4 class="mb-0">
-                    ¿Estás seguro de que querés eliminar este producto?
-                </h4>
+				<h4 class="mb-0">
+					¿Estás seguro de que querés eliminar este producto?
+				</h4>
 
-            </div>
+			</div>
 
-            <div class="card-body">
+			<div class="card-body">
 
-                <div class="text-center mb-4">
+				<div class="text-center mb-4">
 
-                    <div class="producto-imagen-placeholder mx-auto">
-                        🐾
-                    </div>
+					<div class="producto-imagen-placeholder mx-auto">
+						🐾
+					</div>
 
-                    <h3 class="mt-3 mb-0">
-                        @Model.Nombre
-                    </h3>
+					<h3 class="mt-3 mb-0">
+						@Model.Nombre
+					</h3>
 
-                </div>
+				</div>
 
-                <hr />
+				<hr />
 
-                <div class="row">
+				<div class="row">
 
-                    <div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3">
 
-                        <strong>Categoría</strong>
+						<strong>Categoría</strong>
 
-                        <div class="text-muted">
-                            @Model.Categoria
-                        </div>
+						<div class="text-muted">
+							@Model.Categoria
+						</div>
 
-                    </div>
+					</div>
 
-                    <div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3">
 
-                        <strong>Presentación Comercial</strong>
+						<strong>Presentación Comercial</strong>
 
-                        <div class="text-muted">
-                            @Model.PresentacionComercial
-                        </div>
+						<div class="text-muted">
+							@Model.PresentacionComercial
+						</div>
 
-                    </div>
+					</div>
 
-                    <div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3">
 
-                        <strong>Stock</strong>
+						<strong>Stock</strong>
 
-                        <div class="text-muted">
-                            @Model.Stock
-                        </div>
+						<div class="text-muted">
+							@Model.Stock
+						</div>
 
-                    </div>
+					</div>
 
-                    <div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3">
 
-                        <strong>Precio</strong>
+						<strong>Precio</strong>
 
-                        <div class="producto-precio">
-                            $@Model.Precio
-                        </div>
+						<div class="producto-precio">
+							$@Model.Precio
+						</div>
 
-                    </div>
+					</div>
 
-                </div>
+				</div>
 
-                <div class="mb-3">
+				<div class="mb-3">
 
-                    <strong>Descripción</strong>
+					<strong>Descripción</strong>
 
-                    <div class="text-muted mt-1">
-                        @Model.Descripcion
-                    </div>
+					<div class="text-muted mt-1">
+						@Model.Descripcion
+					</div>
 
-                </div>
+				</div>
 
-            </div>
+			</div>
 
-            <div class="card-footer bg-light">
+			<div class="card-footer bg-light">
 
-                <form asp-action="Delete">
+				<form asp-action="Delete">
 
-                    <input type="hidden" asp-for="Id" />
+					<input type="hidden" asp-for="Id" />
 
-                    <div class="d-flex gap-2 justify-content-end">
+					<div class="d-flex gap-2 justify-content-end">
 
-                        <button type="submit"
-                                class="btn btn-danger">
-                            Confirmar Eliminación
-                        </button>
+						<button type="submit"
+								class="btn btn-danger">
+							Confirmar Eliminación
+						</button>
 
-                        <a asp-action="Index"
-                           class="btn btn-outline-secondary">
-                            Cancelar
-                        </a>
+						<a asp-action="Index"
+						   class="btn btn-outline-secondary">
+							Cancelar
+						</a>
 
-                    </div>
+					</div>
 
-                </form>
+				</form>
 
-            </div>
+			</div>
 
-        </div>
+		</div>
 
-    </div>
+	</div>
 
 </div>

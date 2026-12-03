@@ -1,99 +1,99 @@
 @model PeluqueriaCanina.Models.Turno
 
 @{
-    ViewData["Title"] = "Eliminar Turno";
+	ViewData["Title"] = "Eliminar Turno";
 }
 
 <div class="page-header mb-4">
-    <h1>¿Estás seguro de que querés eliminar este turno?</h1>
+	<h1>¿Estás seguro de que querés eliminar este turno?</h1>
 </div>
 
 <div class="row justify-content-center">
-    <div class="col-xl-10">
-        <div class="card border-0 shadow-sm">
-            <div class="card-body p-4 p-md-5">
-                <div class="text-center mb-4">
-                    <div class="mascota-avatar-lg mx-auto mb-3" aria-hidden="true">📅</div>
-                    <h2 class="h4 mb-0">@Model.FechaHora.ToString("dd/MM/yyyy HH:mm") hs</h2>
-                    <span class="badge bg-info text-dark rounded-pill px-3 py-2 mt-2">@Model.Tipo</span>
-                </div>
+	<div class="col-xl-10">
+		<div class="card border-0 shadow-sm">
+			<div class="card-body p-4 p-md-5">
+				<div class="text-center mb-4">
+					<div class="mascota-avatar-lg mx-auto mb-3" aria-hidden="true">📅</div>
+					<h2 class="h4 mb-0">@Model.FechaHora.ToString("dd/MM/yyyy HH:mm") hs</h2>
+					<span class="badge bg-info text-dark rounded-pill px-3 py-2 mt-2">@Model.Tipo</span>
+				</div>
 
-                <h3 class="h5 mb-3">Resumen del Turno</h3>
-                <dl class="row mb-4">
-                    <dt class="col-sm-4 col-md-3 text-muted">Cliente</dt>
-                    <dd class="col-sm-8 col-md-9">
-                        @if (Model.Cliente != null)
-                        {
-                            <span>@Model.Cliente.Apellido, @Model.Cliente.Nombre</span>
-                        }
-                        else
-                        {
-                            <span class="text-muted">No especificado</span>
-                        }
-                    </dd>
+				<h3 class="h5 mb-3">Resumen del Turno</h3>
+				<dl class="row mb-4">
+					<dt class="col-sm-4 col-md-3 text-muted">Cliente</dt>
+					<dd class="col-sm-8 col-md-9">
+						@if (Model.Cliente != null)
+						{
+							<span>@Model.Cliente.Apellido, @Model.Cliente.Nombre</span>
+						}
+						else
+						{
+							<span class="text-muted">No especificado</span>
+						}
+					</dd>
 
-                    <dt class="col-sm-4 col-md-3 text-muted">Mascota</dt>
-                    <dd class="col-sm-8 col-md-9">
-                        @if (Model.Mascota != null)
-                        {
-                            <span>@Model.Mascota.Nombre</span>
-                        }
-                        else
-                        {
-                            <span class="text-muted">No especificado</span>
-                        }
-                    </dd>
+					<dt class="col-sm-4 col-md-3 text-muted">Mascota</dt>
+					<dd class="col-sm-8 col-md-9">
+						@if (Model.Mascota != null)
+						{
+							<span>@Model.Mascota.Nombre</span>
+						}
+						else
+						{
+							<span class="text-muted">No especificado</span>
+						}
+					</dd>
 
-                    <dt class="col-sm-4 col-md-3 text-muted">Empleado Asignado</dt>
-                    <dd class="col-sm-8 col-md-9">
-                        @if (Model.Empleado != null)
-                        {
-                            <span>@Model.Empleado.Apellido, @Model.Empleado.Nombre</span>
-                        }
-                        else
-                        {
-                            <span class="text-muted">Sin asignar</span>
-                        }
-                    </dd>
+					<dt class="col-sm-4 col-md-3 text-muted">Empleado Asignado</dt>
+					<dd class="col-sm-8 col-md-9">
+						@if (Model.Empleado != null)
+						{
+							<span>@Model.Empleado.Apellido, @Model.Empleado.Nombre</span>
+						}
+						else
+						{
+							<span class="text-muted">Sin asignar</span>
+						}
+					</dd>
 
-                    <dt class="col-sm-4 col-md-3 text-muted">Estado</dt>
-                    <dd class="col-sm-8 col-md-9">
-                        @{
-                            string badgeClass = "bg-secondary";
-                            string estadoStr = Model.Estado.ToString().ToLower();
+					<dt class="col-sm-4 col-md-3 text-muted">Estado</dt>
+					<dd class="col-sm-8 col-md-9">
+						@{
+							string badgeClass = "bg-secondary";
+							string estadoStr = Model.Estado.ToString().ToLower();
 
-                            if (estadoStr == "pendiente")
-                            {
-                                badgeClass = "bg-warning text-dark";
-                            }
-                            else if (estadoStr == "confirmado")
-                            {
-                                badgeClass = "bg-success";
-                            }
-                            else if (estadoStr == "cancelado")
-                            {
-                                badgeClass = "bg-danger";
-                            }
-                            else if (estadoStr == "ausente")
-                            {
-                                badgeClass = "bg-dark";
-                            }
-                        }
-                        <span class="badge rounded-pill px-3 py-2 @badgeClass">@Model.Estado</span>
-                    </dd>
+							if (estadoStr == "pendiente")
+							{
+								badgeClass = "bg-warning text-dark";
+							}
+							else if (estadoStr == "confirmado")
+							{
+								badgeClass = "bg-success";
+							}
+							else if (estadoStr == "cancelado")
+							{
+								badgeClass = "bg-danger";
+							}
+							else if (estadoStr == "ausente")
+							{
+								badgeClass = "bg-dark";
+							}
+						}
+						<span class="badge rounded-pill px-3 py-2 @badgeClass">@Model.Estado</span>
+					</dd>
 
-                    <dt class="col-sm-4 col-md-3 text-muted">Descripción de la Cita</dt>
-                    <dd class="col-sm-8 col-md-9">
-                        <span class="fst-italic text-muted">@Model.ResumenCita</span>
-                    </dd>
-                </dl>
+					<dt class="col-sm-4 col-md-3 text-muted">Descripción de la Cita</dt>
+					<dd class="col-sm-8 col-md-9">
+						<span class="fst-italic text-muted">@Model.ResumenCita</span>
+					</dd>
+				</dl>
 
-                <form asp-action="Delete" class="d-flex flex-column flex-sm-row justify-content-end gap-2 border-top pt-4">
-                    <input type="hidden" name="idturno" value="@Model.IdTurno" />
-                    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-danger">Confirmar Eliminar</button>
-                </form>
-            </div>
-        </div>
-    </div>
+				<form asp-action="Delete" class="d-flex flex-column flex-sm-row justify-content-end gap-2 border-top pt-4">
+					<input type="hidden" name="idturno" value="@Model.IdTurno" />
+					<a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+					<button type="submit" class="btn btn-danger">Confirmar Eliminar</button>
+				</form>
+			</div>
+		</div>
+	</div>
 </div>

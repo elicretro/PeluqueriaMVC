@@ -1,121 +1,121 @@
 @model PeluqueriaCanina.Models.Mascota
 
 @{
-    ViewData["Title"] = "Eliminar Mascota";
+	ViewData["Title"] = "Eliminar Mascota";
 }
 
 <div class="page-header mb-4">
 
-    <h1>Eliminar Mascota</h1>
+	<h1>Eliminar Mascota</h1>
 
-    <p class="text-muted">
-        Esta acción no se puede deshacer.
-    </p>
+	<p class="text-muted">
+		Esta acción no se puede deshacer.
+	</p>
 
 </div>
 
 <div class="row justify-content-center">
 
-    <div class="col-lg-8">
+	<div class="col-lg-8">
 
-        <div class="card border-danger shadow-sm">
+		<div class="card border-danger shadow-sm">
 
-            <div class="card-header bg-danger text-white">
+			<div class="card-header bg-danger text-white">
 
-                <h4 class="mb-0">
-                    ¿Estás seguro de que querés eliminar esta mascota?
-                </h4>
+				<h4 class="mb-0">
+					¿Estás seguro de que querés eliminar esta mascota?
+				</h4>
 
-            </div>
+			</div>
 
-            <div class="card-body">
+			<div class="card-body">
 
-                <div class="text-center mb-4">
+				<div class="text-center mb-4">
 
-                    <div class="mascota-avatar-lg mx-auto mb-3">
-                        🐾
-                    </div>
+					<div class="mascota-avatar-lg mx-auto mb-3">
+						🐾
+					</div>
 
-                    <h3 class="mb-0">
-                        @Model.Nombre
-                    </h3>
+					<h3 class="mb-0">
+						@Model.Nombre
+					</h3>
 
-                </div>
+				</div>
 
-                <hr />
+				<hr />
 
-                <div class="row">
+				<div class="row">
 
-                    <div class="col-md-6 mb-3">
-                        <strong>Edad</strong>
-                        <div class="text-muted">
-                            @Model.Edad años
-                        </div>
-                    </div>
+					<div class="col-md-6 mb-3">
+						<strong>Edad</strong>
+						<div class="text-muted">
+							@Model.Edad años
+						</div>
+					</div>
 
-                    <div class="col-md-6 mb-3">
-                        <strong>Tipo</strong>
-                        <div>
-                            <span class="badge bg-secondary">
-                                @Model.Tipo
-                            </span>
-                        </div>
-                    </div>
+					<div class="col-md-6 mb-3">
+						<strong>Tipo</strong>
+						<div>
+							<span class="badge bg-secondary">
+								@Model.Tipo
+							</span>
+						</div>
+					</div>
 
-                    <div class="col-md-6 mb-3">
-                        <strong>Raza</strong>
-                        <div class="text-muted">
-                            @Model.Raza
-                        </div>
-                    </div>
+					<div class="col-md-6 mb-3">
+						<strong>Raza</strong>
+						<div class="text-muted">
+							@Model.Raza
+						</div>
+					</div>
 
-                    <div class="col-md-6 mb-3">
-                        <strong>Identificación</strong>
-                        <div class="text-muted">
-                            @(string.IsNullOrEmpty(Model.Identificacion)
-                                ? "No posee"
-                                : Model.Identificacion)
-                        </div>
-                    </div>
+					<div class="col-md-6 mb-3">
+						<strong>Identificación</strong>
+						<div class="text-muted">
+							@(string.IsNullOrEmpty(Model.Identificacion)
+								? "No posee"
+								: Model.Identificacion)
+						</div>
+					</div>
 
-                    <div class="col-md-6 mb-3">
-                        <strong>Peso</strong>
-                        <div class="text-muted">
-                            @Model.Peso Kg
-                        </div>
-                    </div>
+					<div class="col-md-6 mb-3">
+						<strong>Peso</strong>
+						<div class="text-muted">
+							@Model.Peso Kg
+						</div>
+					</div>
 
-                </div>
+				</div>
 
-            </div>
+			</div>
 
-            <div class="card-footer bg-light">
+			<div class="card-footer bg-light">
 
-                <form asp-action="Delete">
+				<form asp-action="Delete">
 
-                    <input type="hidden" name="id" value="@Model.Id" />
-                    <input type="hidden" name="idmascota" value="@Model.Id" />
+					<input type="hidden" name="id" value="@Model.Id" />
+					<input type="hidden" name="idmascota" value="@Model.Id" />
 
-                    <div class="d-flex gap-2 justify-content-end">
+					<div class="d-flex gap-2 justify-content-end">
 
-                        <button type="submit"
-                                class="btn btn-danger">
-                            Confirmar Eliminación
-                        </button>
+						<button type="submit"
+								class="btn btn-danger">
+							Confirmar Eliminación
+						</button>
 
-                        <a asp-action="Index"
-                           class="btn btn-outline-secondary">
-                            Cancelar
-                        </a>
+						<a asp-action="Index"
+						   class="btn btn-outline-secondary">
+							Cancelar
+						</a>
 
-                    </div>
+					</div>
 
-                </form>
+				</form>
 
-            </div>
+			</div>
 
-        </div>
+		</div>
 
-    </div>
+	</div>
 
 </div>

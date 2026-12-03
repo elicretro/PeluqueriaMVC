@@ -1,97 +1,99 @@
 @model PeluqueriaCanina.ViewModels.PromoverEmpleadoViewModel
 
 @{
-    ViewData["Title"] = "Registrar empleado";
+	ViewData["Title"] = "Registrar empleado";
 }
 
 <div class="page-header mb-4">
-    <h1>Convertir cliente en empleado</h1>
-    <p class="text-muted">El registro cambiará de Cliente a Empleado, conservando el mismo identificador.</p>
+	<h1>Convertir cliente en empleado</h1>
+	<p class="text-muted">El registro cambiará de Cliente a Empleado, conservando el mismo identificador.</p>
 </div>
 
 <div class="row justify-content-center">
-    <div class="col-lg-8">
-        <div class="form-card">
-            <div class="mb-4">
-                <h5 class="mb-1">@Model.NombreCompleto</h5>
-                <div class="text-muted">@Model.Email</div>
-            </div>
+	<div class="col-lg-8">
+		<div class="form-card">
+			<div class="mb-4">
+				<h5 class="mb-1">@Model.NombreCompleto</h5>
+				<div class="text-muted">@Model.Email</div>
+			</div>
 
-            @if (Model.ExisteEmpleadoConMismoDni)
-            {
-                <div class="alert alert-warning">
-                    Ya existe otro registro de empleado con este DNI. La conversión reemplazará el registro de cliente seleccionado, pero no eliminará automáticamente el otro empleado.
-                </div>
-            }
+			@if (Model.ExisteEmpleadoConMismoDni)
+			{
+				<div class="alert alert-warning">
+					Ya existe otro registro de empleado con este DNI. La conversión reemplazará el registro de cliente seleccionado, pero no eliminará automáticamente el otro empleado.
+				</div>
+			}
 
-            @if (Model.TieneCuenta)
-            {
-                <div class="alert alert-info">
-                    La cuenta vinculada cambiará al rol Empleado. La persona deberá iniciar sesión nuevamente.
-                </div>
-            }
-            else
-            {
-                <div class="alert alert-warning">
-                    No hay una cuenta de acceso vinculada. El registro se convertirá en empleado, pero no se generará una contraseña ni una cuenta de acceso.
-                </div>
-            }
+			@if (Model.TieneCuenta)
+			{
+				<div class="alert alert-info">
+					La cuenta vinculada cambiará al rol Empleado. La persona deberá iniciar sesión nuevamente.
+				</div>
+			}
+			else
+			{
+				<div class="alert alert-warning">
+					No hay una cuenta de acceso vinculada. El registro se convertirá en empleado, pero no se generará una contraseña ni una cuenta de acceso.
+				</div>
+			}
 
-            <form asp-action="PromoverEmpleado" asp-route-id="@ViewBag.PersonaId" method="post">
-                <div asp-validation-summary="All" class="alert alert-danger"></div>
+			<form asp-action="PromoverEmpleado" asp-route-id="@ViewBag.PersonaId" method="post">
+				<div asp-validation-summary="All" class="alert alert-danger"></div>
 
-                <div class="mb-3">
-                    <label asp-for="Puesto" class="form-label"></label>
-                    <select asp-for="Puesto" asp-items="Html.GetEnumSelectList<PeluqueriaCanina.Models.TipoPuesto>()" class="form-select"></select>
-                    <span asp-validation-for="Puesto" class="text-danger"></span>
-                </div>
+				<div class="mb-3">
+					<label asp-for="Puesto" class="form-label"></label>
+					<select asp-for="Puesto" asp-items="Html.GetEnumSelectList<PeluqueriaCanina.Models.TipoPuesto>()" class="form-select"></select>
+					<span asp-validation-for="Puesto" class="text-danger"></span>
+				</div>
 
-                <div class="mb-3">
-                    <label asp-for="Especialidad" class="form-label"></label>
-                    <select asp-for="Especialidad" asp-items="Html.GetEnumSelectList<PeluqueriaCanina.Models.TipoServicio>()" class="form-select"></select>
-                    <span asp-validation-for="Especialidad" class="text-danger"></span>
-                </div>
+				<div class="mb-3">
+					<label asp-for="Especialidad" class="form-label"></label>
+					<select asp-for="Especialidad" asp-items="Html.GetEnumSelectList<PeluqueriaCanina.Models.TipoServicio>()" class="form-select"></select>
+					<span asp-validation-for="Especialidad" class="text-danger"></span>
+				</div>
 
-                <div class="mb-4">
-                    <label asp-for="Sueldo" class="form-label"></label>
-                    <input asp-for="Sueldo" class="form-control" type="number" min="1" max="5000000" step="0.01" />
-                    <span asp-validation-for="Sueldo" class="text-danger"></span>
-                </div>
+				<div class="mb-4">
+					<label asp-for="Sueldo" class="form-label"></label>
+					<input asp-for="Sueldo" class="form-control" type="number" min="1" max="5000000" step="0.01" />
+					<span asp-validation-for="Sueldo" class="text-danger"></span>
+				</div>
 
-                <div class="alert alert-danger mb-3">
-                    Para continuar, marcá la casilla de confirmación. Esta acción elimina permanentemente las mascotas, turnos, historias clínicas, compras y detalles vinculados al cliente.
-                </div>
+				<div class="alert alert-danger mb-3">
+					Para continuar, marcá la casilla de confirmación. Esta acción elimina permanentemente las mascotas, turnos, historias clínicas, compras y detalles vinculados al cliente.
+				</div>
 
-                <div class="form-check mb-4">
-                    <input asp-for="ConfirmarEliminacionDatosCliente" class="form-check-input" required />
-                    <label asp-for="ConfirmarEliminacionDatosCliente" class="form-check-label">
-                        Confirmo que quiero eliminar los datos asociados y convertir este registro en empleado.
-                    </label>
-                    <span asp-validation-for="ConfirmarEliminacionDatosCliente" class="text-danger d-block"></span>
-                </div>
+				<div class="form-check mb-4">
+					<input asp-for="ConfirmarEliminacionDatosCliente" class="form-check-input" required />
+					<label asp-for="ConfirmarEliminacionDatosCliente" class="form-check-label">
+						Confirmo que quiero eliminar los datos asociados y convertir este registro en empleado.
+					</label>
+					<span asp-validation-for="ConfirmarEliminacionDatosCliente" class="text-danger d-block"></span>
+				</div>
 
-                <div class="d-flex gap-2">
-                    <button type="submit" id="btnPromoverEmpleado" class="btn btn-primary" disabled>Convertir en empleado</button>
-                    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
-                </div>
-            </form>
-        </div>
-    </div>
+				<div class="d-flex gap-2">
+					<button type="submit" id="btnPromoverEmpleado" class="btn btn-primary" disabled>Convertir en empleado</button>
+					<a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+				</div>
+			</form>
+		</div>
+	</div>
 </div>
 
 @section Scripts {
-    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const confirmacion = document.getElementById("ConfirmarEliminacionDatosCliente");
-            const botonPromover = document.getElementById("btnPromoverEmpleado");
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			const confirmacion = document.getElementById("ConfirmarEliminacionDatosCliente");
+			const botonPromover = document.getElementById("btnPromoverEmpleado");
 
-            function actualizarBoton() {
-                botonPromover.disabled = !confirmacion.checked;
-            }
+			function actualizarBoton() {
+				botonPromover.disabled = !confirmacion.checked;
+			}
 
-            confirmacion.addEventListener("change", actualizarBoton);
-            actualizarBoton();
-        });
-    </script>
+			confirmacion.addEventListener("change", actualizarBoton);
+			actualizarBoton();
+		});
+	</script>
 }

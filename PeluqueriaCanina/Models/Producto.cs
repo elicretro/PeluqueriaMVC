@@ -27,8 +27,5 @@ namespace PeluqueriaCanina.Models
         public string PresentacionComercial => $"{Nombre} (${Precio}) - Stock: {Stock}";
 
         public int CategoriaId { get; set; }
-
-  
-
     }
 }
