@@ -41,8 +41,8 @@ else
 
                 <div class="card producto-card h-100">
 
-                    <img src="~/images/productos/@(item.Nombre.ToLower()).png"
-                         alt="@item.Nombre"
+                    <img src="@Url.Content($"~/images/productos/{item.Categoria.ToString().ToLower()}.png")"
+                         alt="@item.Categoria"
                          class="producto-imagen" />
 
                     <div class="card-body d-flex flex-column">

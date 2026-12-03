@@ -26,7 +26,9 @@ public class ProductosController : Controller
             return View(productos);
         }
 
-        var todosLosProductos = await _context.Productos.ToListAsync();
+        var todosLosProductos = await _context.Productos
+            .ToListAsync();
+
         return View(todosLosProductos);
     }
 
@@ -40,6 +42,7 @@ public class ProductosController : Controller
 
         var producto = await _context.Productos
             .FirstOrDefaultAsync(m => m.Id == id);
+
         if (producto == null)
         {
             return NotFound();
@@ -56,19 +59,20 @@ public class ProductosController : Controller
     }
 
     // POST: PRODUCTOS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [Authorize(Roles = "Empleado")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Nombre,Descripcion,Precio,Stock,CategoriaId")] Producto producto)
+    public async Task<IActionResult> Create(
+        [Bind("Nombre,Descripcion,Precio,Stock,Categoria")] Producto producto)
     {
         if (ModelState.IsValid)
         {
             _context.Add(producto);
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(producto);
     }
 
@@ -82,28 +86,22 @@ public class ProductosController : Controller
         }
 
         var producto = await _context.Productos.FindAsync(id);
+
         if (producto == null)
         {
             return NotFound();
         }
+
         return View(producto);
     }
 
-    public IActionResult AgregarAlCarrito(int id)
-    {
-        return RedirectToAction(
-            "Agregar",
-            "Carrito",
-            new { id = id });
-    }
-
     // POST: PRODUCTOS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [Authorize(Roles = "Empleado")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, [Bind("Id,Nombre,Descripcion,Precio,Stock,CategoriaId")] Producto producto)
+    public async Task<IActionResult> Edit(
+        int id,
+        [Bind("Id,Nombre,Descripcion,Precio,Stock,Categoria")] Producto producto)
     {
         if (id != producto.Id)
         {
@@ -128,9 +126,20 @@ public class ProductosController : Controller
                     throw;
                 }
             }
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(producto);
+    }
+
+    // GET: PRODUCTOS/AgregarAlCarrito
+    public IActionResult AgregarAlCarrito(int id)
+    {
+        return RedirectToAction(
+            "Agregar",
+            "Carrito",
+            new { id = id });
     }
 
     // GET: PRODUCTOS/Delete/5
@@ -144,6 +153,7 @@ public class ProductosController : Controller
 
         var producto = await _context.Productos
             .FirstOrDefaultAsync(m => m.Id == id);
+
         if (producto == null)
         {
             return NotFound();
@@ -159,15 +169,18 @@ public class ProductosController : Controller
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var producto = await _context.Productos.FindAsync(id);
+
         if (producto != null)
         {
             _context.Productos.Remove(producto);
         }
 
         await _context.SaveChangesAsync();
+
         return RedirectToAction(nameof(Index));
     }
 
+    // Verificar si existe un producto
     private bool ProductoExists(int? id)
     {
         return _context.Productos.Any(e => e.Id == id);

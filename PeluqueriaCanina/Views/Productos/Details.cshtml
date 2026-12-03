@@ -2,28 +2,33 @@
 
 @{
     ViewData["Title"] = "Detalle del Producto";
+
+    string imagenProducto = Model.Categoria switch
+    {
+        PeluqueriaCanina.Models.CategoriasProductos.Alimento => "alimento.png",
+        PeluqueriaCanina.Models.CategoriasProductos.HigieneYEstetica => "higieneestetica.png",
+        PeluqueriaCanina.Models.CategoriasProductos.Juguetes => "juguetes.png",
+        PeluqueriaCanina.Models.CategoriasProductos.Accesorios => "accesorios.png",
+        PeluqueriaCanina.Models.CategoriasProductos.Farmacia => "alimento.png",
+        _ => "alimento.png"
+    };
 }
 
 <div class="page-header mb-4">
-
     <h1>Detalle del Producto</h1>
-
     <p class="text-muted">
         Información completa del producto seleccionado.
     </p>
-
 </div>
 
 <div class="row justify-content-center">
-
     <div class="col-lg-8">
-
         <div class="form-card">
 
             <div class="text-center mb-4">
 
-                <img src="@Url.Content($"~/images/productos/{Model.Nombre.ToLower()}.png")"
-                     alt="@Model.Nombre"
+                <img src="@Url.Content($"~/images/productos/{imagenProducto}")"
+                     alt="@Model.Categoria"
                      class="producto-imagen-detalle" />
 
                 <h2 class="mt-3 mb-0">
@@ -35,7 +40,6 @@
             <div class="row">
 
                 <div class="col-md-6 mb-3">
-
                     <strong>
                         @Html.DisplayNameFor(model => model.Categoria)
                     </strong>
@@ -43,11 +47,9 @@
                     <div class="text-muted">
                         @Html.DisplayFor(model => model.Categoria)
                     </div>
-
                 </div>
 
                 <div class="col-md-6 mb-3">
-
                     <strong>
                         @Html.DisplayNameFor(model => model.PresentacionComercial)
                     </strong>
@@ -55,13 +57,11 @@
                     <div class="text-muted">
                         @Html.DisplayFor(model => model.PresentacionComercial)
                     </div>
-
                 </div>
 
             </div>
 
             <div class="mb-4">
-
                 <strong>
                     @Html.DisplayNameFor(model => model.Descripcion)
                 </strong>
@@ -69,13 +69,11 @@
                 <div class="text-muted mt-1">
                     @Html.DisplayFor(model => model.Descripcion)
                 </div>
-
             </div>
 
             <div class="row">
 
                 <div class="col-md-6 mb-3">
-
                     <strong>
                         @Html.DisplayNameFor(model => model.Stock)
                     </strong>
@@ -83,19 +81,14 @@
                     <div class="text-muted">
                         @Html.DisplayFor(model => model.Stock)
                     </div>
-
                 </div>
 
                 <div class="col-md-6 mb-3">
-
-                    <strong>
-                        Precio
-                    </strong>
+                    <strong>Precio</strong>
 
                     <div class="producto-precio">
-                        $@Model.Precio
+                        @Model.Precio.ToString("C")
                     </div>
-
                 </div>
 
             </div>
@@ -121,7 +114,5 @@
             </div>
 
         </div>
-
     </div>
-
 </div>
