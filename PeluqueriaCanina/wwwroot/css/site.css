@@ -412,3 +412,16 @@ h3 {
 main {
     min-height: calc(100vh - 220px);
 }
+.hero-image {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    display: block;
+    margin: 0 auto 2rem auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+iframe {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}

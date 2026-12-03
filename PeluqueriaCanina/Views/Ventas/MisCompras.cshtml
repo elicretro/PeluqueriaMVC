@@ -1,72 +1,100 @@
 @model IEnumerable<PeluqueriaCanina.Models.Venta>
 
 @{
-    ViewData["Title"] = "MisCompras";
+    ViewData["Title"] = "Mis Compras";
 }
 
-<h1>Mis Compras</h1>
+<div class="page-header mb-4">
 
+    <h1>Mis Compras</h1>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Fecha)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Cliente)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Detalle)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Total)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.MetodoPago)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>
-                    @Html.DisplayFor(model => item.Fecha)
-                </td>
-                <td>
-                    @(item.Cliente != null
-                         ? $"{item.Cliente.Nombre} {item.Cliente.Apellido}"
-                         : "Sin cliente")
+    <p class="text-muted">
+        Historial de compras realizadas en la tienda.
+    </p>
 
+</div>
 
-                </td>
-                <td>
-                    @item.Detalle.Count producto(s)
-                </td>
-                <td>
-                    @Html.DisplayFor(model => item.Total)
-                </td>
-                <td>
-                    @Html.DisplayFor(model => item.MetodoPago)
-                </td>
-                <td>
-                    @if (User.IsInRole("Empleado"))
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Todavía no realizaste ninguna compra.
+    </div>
+}
+else
+{
+    <div class="card border-0 shadow-sm">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Detalle</th>
+                        <th>Total</th>
+                        <th>Método de Pago</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
                     {
-                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
-                        <text> | </text>
+                        <tr>
+
+                            <td>
+                                @item.Fecha.ToString("dd/MM/yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                @(item.Cliente != null
+                                    ? $"{item.Cliente.Nombre} {item.Cliente.Apellido}"
+                                    : "Sin cliente")
+                            </td>
+
+                            <td>
+                                @item.Detalle.Count producto(s)
+                            </td>
+
+                            <td>
+                                <strong>
+                                    $@item.Total
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-secondary">
+                                    @item.MetodoPago
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-outline-primary btn-sm">
+                                        Ver Detalle
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
                     }
 
-                    <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                </tbody>
 
-                    @if (User.IsInRole("Empleado"))
-                    {
-                        <text> | </text>
-                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-                    }
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+            </table>
+
+        </div>
+
+    </div>
+}
