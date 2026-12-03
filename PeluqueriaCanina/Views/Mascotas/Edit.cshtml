@@ -1,148 +1,148 @@
 @model PeluqueriaCanina.Models.Mascota
 
 @{
-    ViewData["Title"] = "Editar Mascota";
+	ViewData["Title"] = "Editar Mascota";
 }
 
 <div class="page-header mb-4">
 
-    <h1>Editar Mascota</h1>
+	<h1>Editar Mascota</h1>
 
-    <p class="text-muted">
-        Actualizá la información registrada de la mascota.
-    </p>
+	<p class="text-muted">
+		Actualizá la información registrada de la mascota.
+	</p>
 
 </div>
 
 <div class="row justify-content-center">
 
-    <div class="col-lg-8">
+	<div class="col-lg-8">
 
-        <div class="form-card">
+		<div class="form-card">
 
-            <form asp-action="Edit">
+			<form asp-action="Edit">
 
-                <input type="hidden"
-                       asp-for="Id" />
+				<input type="hidden"
+					   asp-for="Id" />
 
-                <input type="hidden"
-                       name="idCliente"
-                       value="@Context.Request.Query["idCliente"]" />
+				<input type="hidden"
+					   name="idCliente"
+					   value="@Context.Request.Query["idCliente"]" />
 
-                <div asp-validation-summary="ModelOnly"
-                     class="alert alert-danger">
-                </div>
+				<div asp-validation-summary="ModelOnly"
+					 class="alert alert-danger">
+				</div>
 
-                <div class="row">
+				<div class="row">
 
-                    <div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3">
 
-                        <label asp-for="Nombre"
-                               class="form-label">
-                        </label>
+						<label asp-for="Nombre"
+							   class="form-label">
+						</label>
 
-                        <input asp-for="Nombre"
-                               class="form-control" />
+						<input asp-for="Nombre"
+							   class="form-control" />
 
-                        <span asp-validation-for="Nombre"
-                              class="text-danger">
-                        </span>
+						<span asp-validation-for="Nombre"
+							  class="text-danger">
+						</span>
 
-                    </div>
+					</div>
 
-                    <div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3">
 
-                        <label asp-for="Edad"
-                               class="form-label">
-                        </label>
+						<label asp-for="Edad"
+							   class="form-label">
+						</label>
 
-                        <input asp-for="Edad"
-                               class="form-control" />
+						<input asp-for="Edad"
+							   class="form-control" />
 
-                        <span asp-validation-for="Edad"
-                              class="text-danger">
-                        </span>
+						<span asp-validation-for="Edad"
+							  class="text-danger">
+						</span>
 
-                    </div>
+					</div>
 
-                </div>
+				</div>
 
-                <div class="row">
+				<div class="row">
 
-                    <div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3">
 
-                        <label asp-for="Tipo"
-                               class="form-label">
-                        </label>
+						<label asp-for="Tipo"
+							   class="form-label">
+						</label>
 
-                        <select asp-for="Tipo"
-                                class="form-select"
-                                asp-items="Html.GetEnumSelectList<PeluqueriaCanina.Models.TipoMascota>()">
-                        </select>
+						<select asp-for="Tipo"
+								class="form-select"
+								asp-items="Html.GetEnumSelectList<PeluqueriaCanina.Models.TipoMascota>()">
+						</select>
 
-                        <span asp-validation-for="Tipo"
-                              class="text-danger">
-                        </span>
+						<span asp-validation-for="Tipo"
+							  class="text-danger">
+						</span>
 
-                    </div>
+					</div>
 
-                    <div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3">
 
-                        <label asp-for="Raza"
-                               class="form-label">
-                        </label>
+						<label asp-for="Raza"
+							   class="form-label">
+						</label>
 
-                        <input asp-for="Raza"
-                               class="form-control" />
+						<input asp-for="Raza"
+							   class="form-control" />
 
-                        <span asp-validation-for="Raza"
-                              class="text-danger">
-                        </span>
+						<span asp-validation-for="Raza"
+							  class="text-danger">
+						</span>
 
-                    </div>
+					</div>
 
-                </div>
+				</div>
 
-                <div class="mb-4">
+				<div class="mb-4">
 
-                    <label asp-for="Peso"
-                           class="form-label">
-                    </label>
+					<label asp-for="Peso"
+						   class="form-label">
+					</label>
 
-                    <input asp-for="Peso"
-                           class="form-control" />
+					<input asp-for="Peso"
+						   class="form-control" />
 
-                    <span asp-validation-for="Peso"
-                          class="text-danger">
-                    </span>
+					<span asp-validation-for="Peso"
+						  class="text-danger">
+					</span>
 
-                </div>
+				</div>
 
-                <div class="d-flex gap-2">
+				<div class="d-flex gap-2">
 
-                    <button type="submit"
-                            class="btn btn-primary">
-                        Guardar Cambios
-                    </button>
+					<button type="submit"
+							class="btn btn-primary">
+						Guardar Cambios
+					</button>
 
-                    <a asp-action="Details"
-                       asp-route-id="@Model.Id"
-                       class="btn btn-outline-secondary">
-                        Cancelar
-                    </a>
+					<a asp-action="Details"
+					   asp-route-id="@Model.Id"
+					   class="btn btn-outline-secondary">
+						Cancelar
+					</a>
 
-                </div>
+				</div>
 
-            </form>
+			</form>
 
-        </div>
+		</div>
 
-    </div>
+	</div>
 
 </div>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
 }

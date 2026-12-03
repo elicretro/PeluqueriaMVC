@@ -32,4 +32,3 @@ namespace PeluqueriaCanina.Models
         public virtual Cliente Cliente { get; set; } // Propiedad de navegación
     }
 }
-

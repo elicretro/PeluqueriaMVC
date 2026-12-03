@@ -16,22 +16,16 @@ namespace PeluqueriaCanina.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // Relaciones de Turno existentes
             modelBuilder.Entity<Turno>().HasOne(t => t.Cliente).WithMany().HasForeignKey(t => t.ClienteId).OnDelete(DeleteBehavior.NoAction);
             modelBuilder.Entity<Turno>().HasOne(t => t.Mascota).WithMany().HasForeignKey(t => t.MascotaId).OnDelete(DeleteBehavior.NoAction);
             modelBuilder.Entity<Turno>().HasOne(t => t.Empleado).WithMany().HasForeignKey(t => t.EmpleadoId).OnDelete(DeleteBehavior.NoAction);
 
-            // Configurar relación entre ApplicationUser y Persona
             modelBuilder.Entity<ApplicationUser>()
                 .HasOne(au => au.Persona)
                 .WithMany()
                 .HasForeignKey(au => au.PersonaId)
                 .OnDelete(DeleteBehavior.SetNull);
 
-            // ==========================================
-            // SOLUCIÓN AL ERROR DE SQL SERVER (CASCADA MÚLTIPLE):
-            // Evitamos que borrar un Cliente intente borrar sus mascotas en cascada.
-            // ==========================================
             modelBuilder.Entity<Mascota>()
                 .HasOne(m => m.Cliente)
                 .WithMany(c => c.Mascotas)

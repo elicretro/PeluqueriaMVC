@@ -43,7 +43,8 @@ namespace PeluqueriaCanina.Models
 
         public string NombreCompleto
         {
-            get {
+            get
+            {
                 if (string.IsNullOrEmpty(Apellido) && string.IsNullOrEmpty(Nombre)) return "Sin Definir";
                 if (string.IsNullOrEmpty(Apellido)) return Nombre;
                 if (string.IsNullOrEmpty(Nombre)) return Apellido.ToUpper();

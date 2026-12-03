@@ -1,133 +1,133 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - PeluqueriaCanina</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/PeluqueriaCanina.styles.css" asp-append-version="true" />
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>@ViewData["Title"] - PeluqueriaCanina</title>
+	<script type="importmap"></script>
+	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/PeluqueriaCanina.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold"
-                   asp-controller="Home"
-                   asp-action="Index">
+	<header>
+		<nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+			<div class="container-fluid">
+				<a class="navbar-brand d-flex align-items-center gap-2 fw-bold"
+				   asp-controller="Home"
+				   asp-action="Index">
 
-                    <img src="~/images/logo.png"
-                         alt="Logo Peluquería Canina"
-                         class="navbar-logo" />
+					<img src="~/images/logo.png"
+						 alt="Logo Peluquería Canina"
+						 class="navbar-logo" />
 
-                    <span>Pet Zone</span>
+					<span>Pet Zone</span>
 
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Inicio</a>
-                        </li>
+				</a>
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+						aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+					<ul class="navbar-nav flex-grow-1">
+						<li class="nav-item">
+							<a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Inicio</a>
+						</li>
                     
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            @if (User.IsInRole("Empleado") || User.IsInRole("Admin"))
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark"
-                                       asp-controller="Personas"
-                                       asp-action="Index">
-                                        Personas
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark"
-                                       asp-controller="Ventas"
-                                       asp-action="Index">
-                                        Ventas
-                                    </a>
-                                </li>
-                            }
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Mascotas" asp-action="Index">Mascotas</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Productos" asp-action="Index">Productos</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Turnos" asp-action="Index">Turnos</a>
-                            </li>
-                            @if (User.IsInRole("Cliente"))
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="Carritos" asp-action="Index">
-                                        Mi carrito
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="Ventas" asp-action="MisCompras">
-                                        Mis Compras
-                                    </a>
-                                </li>
-                            }
-                        }
-                    </ul>
-                    <ul class="navbar-nav">
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    👤 @User.Identity?.Name
-                                </a>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                                    <li><a class="dropdown-item" href="#">Mi Perfil</a></li>
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li>
-                                        <a class="dropdown-item text-danger" asp-area="" asp-controller="Auth" asp-action="Logout">Cerrar Sesión</a>
-                                    </li>
-                                </ul>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark btn btn-outline-primary btn-sm ms-2" asp-area="" asp-controller="Auth" asp-action="Login">Iniciar Sesión</a>
-                            </li>
-                        }
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+						@if (User.Identity?.IsAuthenticated == true)
+						{
+							@if (User.IsInRole("Empleado") || User.IsInRole("Admin"))
+							{
+								<li class="nav-item">
+									<a class="nav-link text-dark"
+									   asp-controller="Personas"
+									   asp-action="Index">
+										Personas
+									</a>
+								</li>
+								<li class="nav-item">
+									<a class="nav-link text-dark"
+									   asp-controller="Ventas"
+									   asp-action="Index">
+										Ventas
+									</a>
+								</li>
+							}
+							<li class="nav-item">
+								<a class="nav-link text-dark" asp-area="" asp-controller="Mascotas" asp-action="Index">Mascotas</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link text-dark" asp-area="" asp-controller="Productos" asp-action="Index">Productos</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link text-dark" asp-area="" asp-controller="Turnos" asp-action="Index">Turnos</a>
+							</li>
+							@if (User.IsInRole("Cliente"))
+							{
+								<li class="nav-item">
+									<a class="nav-link text-dark" asp-controller="Carritos" asp-action="Index">
+										Mi carrito
+									</a>
+								</li>
+								<li class="nav-item">
+									<a class="nav-link text-dark" asp-controller="Ventas" asp-action="MisCompras">
+										Mis Compras
+									</a>
+								</li>
+							}
+						}
+					</ul>
+					<ul class="navbar-nav">
+						@if (User.Identity?.IsAuthenticated == true)
+						{
+							<li class="nav-item dropdown">
+								<a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+									👤 @User.Identity?.Name
+								</a>
+								<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+									<li><a class="dropdown-item" href="#">Mi Perfil</a></li>
+									<li><hr class="dropdown-divider"></li>
+									<li>
+										<a class="dropdown-item text-danger" asp-area="" asp-controller="Auth" asp-action="Logout">Cerrar Sesión</a>
+									</li>
+								</ul>
+							</li>
+						}
+						else
+						{
+							<li class="nav-item">
+								<a class="nav-link text-dark btn btn-outline-primary btn-sm ms-2" asp-area="" asp-controller="Auth" asp-action="Login">Iniciar Sesión</a>
+							</li>
+						}
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+	<div class="container">
+		<main role="main" class="pb-3">
+			@RenderBody()
+		</main>
+	</div>
 
-    <footer class="site-footer">
+	<footer class="site-footer">
 
-        <div class="container text-center">
+		<div class="container text-center">
 
-            <p class="mb-1">
-                © 2026 Peluquería Canina
-            </p>
+			<p class="mb-1">
+				© 2026 Peluquería Canina
+			</p>
 
-            <small>
-                Sistema de gestión de mascotas, turnos y productos.
-            </small>
+			<small>
+				Sistema de gestión de mascotas, turnos y productos.
+			</small>
 
-        </div>
+		</div>
 
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+	</footer>
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+	<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="~/js/site.js" asp-append-version="true"></script>
+	@await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

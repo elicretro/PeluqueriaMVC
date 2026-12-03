@@ -9,7 +9,6 @@ namespace PeluqueriaCanina
         {
             var app = StartUp.InicializarApp(args);
 
-            // Inicializar datos de la aplicación (roles, usuario admin, etc.)
             using (var scope = app.Services.CreateScope())
             {
                 try
