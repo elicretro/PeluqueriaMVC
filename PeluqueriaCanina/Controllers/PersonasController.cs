@@ -21,7 +21,7 @@ public class PersonasController : Controller
     }
 
     // GET: PERSONAS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index()
     {
         return View(await _context.Personas.ToListAsync());
     }
@@ -223,6 +223,10 @@ public class PersonasController : Controller
         {
             ModelState.AddModelError(nameof(model.Especialidad), "Seleccioná una especialidad válida.");
         }
+        if (!model.ConfirmarEliminacionDatosCliente)
+        {
+            ModelState.AddModelError(nameof(model.ConfirmarEliminacionDatosCliente), "Debés confirmar que se eliminarán las mascotas, turnos e historial de compras del cliente.");
+        }
         if (usuarios.Count > 1)
         {
             ModelState.AddModelError(string.Empty, "No se puede cambiar el acceso porque hay varias cuentas vinculadas a este cliente.");
@@ -234,28 +238,50 @@ public class PersonasController : Controller
         }
 
         await using var transaction = await _context.Database.BeginTransactionAsync();
-        var empleado = new Empleado
-        {
-            Nombre = cliente.Nombre,
-            Apellido = cliente.Apellido,
-            Email = cliente.Email,
-            Dni = cliente.Dni,
-            Telefono = cliente.Telefono,
-            Legajo = (await _context.Empleados.MaxAsync(persona => (int?)persona.Legajo) ?? 0) + 1,
-            Puesto = model.Puesto,
-            Especialidad = model.Especialidad,
-            Sueldo = model.Sueldo
-        };
 
-        _context.Empleados.Add(empleado);
-        await _context.SaveChangesAsync();
+        var mascotasCliente = _context.Mascotas.Where(mascota => mascota.ClienteId == cliente.Id);
+        var idsMascotasCliente = mascotasCliente.Select(mascota => mascota.Id);
+        await _context.HistoriasClinicas
+            .Where(historia => EF.Property<int>(historia, "VeterionarioId") == cliente.Id || idsMascotasCliente.Contains(EF.Property<int>(historia, "MascotaId")))
+            .ExecuteDeleteAsync();
+        await _context.Turnos
+            .Where(turno => turno.ClienteId == cliente.Id || mascotasCliente.Any(mascota => mascota.Id == turno.MascotaId))
+            .ExecuteDeleteAsync();
+        await _context.Mascotas
+            .Where(mascota => mascota.ClienteId == cliente.Id)
+            .ExecuteDeleteAsync();
+
+        var ventasCliente = _context.Ventas.Where(venta => venta.Cliente.Id == cliente.Id);
+        await _context.ItemsCarrito
+            .Where(item => ventasCliente.Any(venta => venta.Id == item.VentaId))
+            .ExecuteDeleteAsync();
+        await _context.Ventas
+            .Where(venta => venta.Cliente.Id == cliente.Id)
+            .ExecuteDeleteAsync();
+
+        var legajo = (await _context.Empleados.MaxAsync(persona => (int?)persona.Legajo) ?? 0) + 1;
+        var filasActualizadas = await _context.Database.ExecuteSqlRawAsync(
+            "UPDATE [Personas] SET [Discriminator] = {0}, [NroCliente] = NULL, [Legajo] = {1}, [Puesto] = {2}, [Especialidad] = {3}, [Sueldo] = {4} WHERE [Id] = {5} AND [Discriminator] = {6};",
+            "Empleado",
+            legajo,
+            (int)model.Puesto,
+            (int)model.Especialidad,
+            model.Sueldo,
+            cliente.Id,
+            "Cliente");
+
+        if (filasActualizadas != 1)
+        {
+            await transaction.RollbackAsync();
+            ModelState.AddModelError(string.Empty, "No se pudo convertir el registro de cliente. Actualizá la página e intentá nuevamente.");
+            return View(CrearModeloPromocion(cliente, usuarios.Count == 1, model));
+        }
 
         if (usuarios.Count == 1)
         {
             var usuario = usuarios[0];
             var roles = await _userManager.GetRolesAsync(usuario);
 
-            usuario.PersonaId = empleado.Id;
             usuario.TipoUsuario = "Empleado";
             var actualizarUsuario = await _userManager.UpdateAsync(usuario);
             if (!actualizarUsuario.Succeeded)
@@ -298,8 +324,8 @@ public class PersonasController : Controller
 
         await transaction.CommitAsync();
         TempData["Mensaje"] = usuarios.Count == 1
-            ? "El cliente ahora tiene un registro de empleado y su cuenta de acceso fue actualizada. Deberá iniciar sesión nuevamente."
-            : "Se creó el registro de empleado. El registro de cliente y sus datos asociados se conservaron; no había una cuenta de acceso vinculada.";
+            ? "El registro se convirtió en empleado, se eliminaron los datos asociados al cliente y su cuenta de acceso fue actualizada. Deberá iniciar sesión nuevamente."
+            : "El registro se convirtió en empleado y se eliminaron los datos asociados al cliente. No había una cuenta de acceso vinculada.";
         return RedirectToAction(nameof(Index));
     }
 

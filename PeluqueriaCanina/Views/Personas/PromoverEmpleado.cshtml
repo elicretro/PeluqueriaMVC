@@ -5,8 +5,8 @@
 }
 
 <div class="page-header mb-4">
-    <h1>Registrar como empleado</h1>
-    <p class="text-muted">Se creará un registro laboral y se conservará el registro de cliente con sus mascotas, turnos y compras.</p>
+    <h1>Convertir cliente en empleado</h1>
+    <p class="text-muted">El registro cambiará de Cliente a Empleado, conservando el mismo identificador.</p>
 </div>
 
 <div class="row justify-content-center">
@@ -20,18 +20,18 @@
             @if (Model.TieneCuenta)
             {
                 <div class="alert alert-info">
-                    La cuenta vinculada cambiará al rol Empleado y se asociará al nuevo registro. La persona deberá iniciar sesión nuevamente.
+                    La cuenta vinculada cambiará al rol Empleado. La persona deberá iniciar sesión nuevamente.
                 </div>
             }
             else
             {
                 <div class="alert alert-warning">
-                    No hay una cuenta de acceso vinculada. Se creará el registro laboral, pero no se generará una contraseña ni una cuenta de empleado.
+                    No hay una cuenta de acceso vinculada. El registro se convertirá en empleado, pero no se generará una contraseña ni una cuenta de acceso.
                 </div>
             }
 
             <form asp-action="PromoverEmpleado" asp-route-id="@ViewBag.PersonaId" method="post">
-                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <div asp-validation-summary="All" class="alert alert-danger"></div>
 
                 <div class="mb-3">
                     <label asp-for="Puesto" class="form-label"></label>
@@ -51,8 +51,16 @@
                     <span asp-validation-for="Sueldo" class="text-danger"></span>
                 </div>
 
+                <div class="form-check mb-4">
+                    <input asp-for="ConfirmarEliminacionDatosCliente" class="form-check-input" />
+                    <label asp-for="ConfirmarEliminacionDatosCliente" class="form-check-label">
+                        Confirmo que se eliminarán las mascotas, turnos e historial de compras vinculados al cliente.
+                    </label>
+                    <span asp-validation-for="ConfirmarEliminacionDatosCliente" class="text-danger d-block"></span>
+                </div>
+
                 <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-primary">Crear registro de empleado</button>
+                    <button type="submit" class="btn btn-primary">Convertir en empleado</button>
                     <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
                 </div>
             </form>
