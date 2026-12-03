@@ -8,6 +8,7 @@ namespace PeluqueriaCanina.ViewModels
         public string? NombreCompleto { get; set; }
         public string? Email { get; set; }
         public bool TieneCuenta { get; set; }
+        public bool ExisteEmpleadoConMismoDni { get; set; }
 
         [Display(Name = "Puesto")]
         [EnumDataType(typeof(TipoPuesto), ErrorMessage = "Seleccioná un puesto válido.")]

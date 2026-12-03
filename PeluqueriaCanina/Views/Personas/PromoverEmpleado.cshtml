@@ -17,6 +17,13 @@
                 <div class="text-muted">@Model.Email</div>
             </div>
 
+            @if (Model.ExisteEmpleadoConMismoDni)
+            {
+                <div class="alert alert-warning">
+                    Ya existe otro registro de empleado con este DNI. La conversión reemplazará el registro de cliente seleccionado, pero no eliminará automáticamente el otro empleado.
+                </div>
+            }
+
             @if (Model.TieneCuenta)
             {
                 <div class="alert alert-info">
@@ -51,16 +58,20 @@
                     <span asp-validation-for="Sueldo" class="text-danger"></span>
                 </div>
 
+                <div class="alert alert-danger mb-3">
+                    Para continuar, marcá la casilla de confirmación. Esta acción elimina permanentemente las mascotas, turnos, historias clínicas, compras y detalles vinculados al cliente.
+                </div>
+
                 <div class="form-check mb-4">
-                    <input asp-for="ConfirmarEliminacionDatosCliente" class="form-check-input" />
+                    <input asp-for="ConfirmarEliminacionDatosCliente" class="form-check-input" required />
                     <label asp-for="ConfirmarEliminacionDatosCliente" class="form-check-label">
-                        Confirmo que se eliminarán las mascotas, turnos e historial de compras vinculados al cliente.
+                        Confirmo que quiero eliminar los datos asociados y convertir este registro en empleado.
                     </label>
                     <span asp-validation-for="ConfirmarEliminacionDatosCliente" class="text-danger d-block"></span>
                 </div>
 
                 <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-primary">Convertir en empleado</button>
+                    <button type="submit" id="btnPromoverEmpleado" class="btn btn-primary" disabled>Convertir en empleado</button>
                     <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
                 </div>
             </form>
@@ -70,4 +81,17 @@
 
 @section Scripts {
     @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const confirmacion = document.getElementById("ConfirmarEliminacionDatosCliente");
+            const botonPromover = document.getElementById("btnPromoverEmpleado");
+
+            function actualizarBoton() {
+                botonPromover.disabled = !confirmacion.checked;
+            }
+
+            confirmacion.addEventListener("change", actualizarBoton);
+            actualizarBoton();
+        });
+    </script>
 }

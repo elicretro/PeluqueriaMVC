@@ -187,14 +187,10 @@ public class PersonasController : Controller
             return NotFound();
         }
 
-        if (await _context.Empleados.AnyAsync(empleado => empleado.Dni == cliente.Dni))
-        {
-            TempData["Mensaje"] = "Ya existe un registro de empleado con el DNI de este cliente.";
-            return RedirectToAction(nameof(Index));
-        }
-
+        var existeEmpleadoConMismoDni = await _context.Empleados
+            .AnyAsync(empleado => empleado.Dni == cliente.Dni);
         var tieneCuenta = await _context.Users.AnyAsync(user => user.PersonaId == cliente.Id);
-        return View(CrearModeloPromocion(cliente, tieneCuenta));
+        return View(CrearModeloPromocion(cliente, tieneCuenta, existeEmpleadoConMismoDni: existeEmpleadoConMismoDni));
     }
 
     // POST: Personas/PromoverEmpleado/5
@@ -208,12 +204,8 @@ public class PersonasController : Controller
             return NotFound();
         }
 
-        if (await _context.Empleados.AnyAsync(empleado => empleado.Dni == cliente.Dni))
-        {
-            TempData["Mensaje"] = "Ya existe un registro de empleado con el DNI de este cliente.";
-            return RedirectToAction(nameof(Index));
-        }
-
+        var existeEmpleadoConMismoDni = await _context.Empleados
+            .AnyAsync(empleado => empleado.Dni == cliente.Dni);
         var usuarios = await _context.Users.Where(user => user.PersonaId == cliente.Id).ToListAsync();
         if (!Enum.IsDefined(model.Puesto))
         {
@@ -234,7 +226,7 @@ public class PersonasController : Controller
 
         if (!ModelState.IsValid)
         {
-            return View(CrearModeloPromocion(cliente, usuarios.Count == 1, model));
+            return View(CrearModeloPromocion(cliente, usuarios.Count == 1, model, existeEmpleadoConMismoDni));
         }
 
         await using var transaction = await _context.Database.BeginTransactionAsync();
@@ -274,7 +266,7 @@ public class PersonasController : Controller
         {
             await transaction.RollbackAsync();
             ModelState.AddModelError(string.Empty, "No se pudo convertir el registro de cliente. Actualizá la página e intentá nuevamente.");
-            return View(CrearModeloPromocion(cliente, usuarios.Count == 1, model));
+            return View(CrearModeloPromocion(cliente, usuarios.Count == 1, model, existeEmpleadoConMismoDni));
         }
 
         if (usuarios.Count == 1)
@@ -288,7 +280,7 @@ public class PersonasController : Controller
             {
                 ModelState.AddModelError(string.Empty, string.Join(" ", actualizarUsuario.Errors.Select(error => error.Description)));
                 await transaction.RollbackAsync();
-                return View(CrearModeloPromocion(cliente, true, model));
+                return View(CrearModeloPromocion(cliente, true, model, existeEmpleadoConMismoDni));
             }
 
             if (roles.Contains("Cliente"))
@@ -298,7 +290,7 @@ public class PersonasController : Controller
                 {
                     ModelState.AddModelError(string.Empty, string.Join(" ", quitarRolCliente.Errors.Select(error => error.Description)));
                     await transaction.RollbackAsync();
-                    return View(CrearModeloPromocion(cliente, true, model));
+                    return View(CrearModeloPromocion(cliente, true, model, existeEmpleadoConMismoDni));
                 }
             }
 
@@ -309,7 +301,7 @@ public class PersonasController : Controller
                 {
                     ModelState.AddModelError(string.Empty, string.Join(" ", agregarRolEmpleado.Errors.Select(error => error.Description)));
                     await transaction.RollbackAsync();
-                    return View(CrearModeloPromocion(cliente, true, model));
+                    return View(CrearModeloPromocion(cliente, true, model, existeEmpleadoConMismoDni));
                 }
             }
 
@@ -318,7 +310,7 @@ public class PersonasController : Controller
             {
                 ModelState.AddModelError(string.Empty, string.Join(" ", actualizarSelloSeguridad.Errors.Select(error => error.Description)));
                 await transaction.RollbackAsync();
-                return View(CrearModeloPromocion(cliente, true, model));
+                return View(CrearModeloPromocion(cliente, true, model, existeEmpleadoConMismoDni));
             }
         }
 
@@ -326,19 +318,25 @@ public class PersonasController : Controller
         TempData["Mensaje"] = usuarios.Count == 1
             ? "El registro se convirtió en empleado, se eliminaron los datos asociados al cliente y su cuenta de acceso fue actualizada. Deberá iniciar sesión nuevamente."
             : "El registro se convirtió en empleado y se eliminaron los datos asociados al cliente. No había una cuenta de acceso vinculada.";
+        if (existeEmpleadoConMismoDni)
+        {
+            TempData["Advertencia"] = "La conversión se completó, pero ya existía otro registro de empleado con el mismo DNI. Revisá Personas para detectar y resolver ese duplicado.";
+        }
         return RedirectToAction(nameof(Index));
     }
 
     private PromoverEmpleadoViewModel CrearModeloPromocion(
         Cliente cliente,
         bool tieneCuenta,
-        PromoverEmpleadoViewModel? model = null)
+        PromoverEmpleadoViewModel? model = null,
+        bool existeEmpleadoConMismoDni = false)
     {
         ViewBag.PersonaId = cliente.Id;
         model ??= new PromoverEmpleadoViewModel();
         model.NombreCompleto = cliente.NombreCompleto;
         model.Email = cliente.Email;
         model.TieneCuenta = tieneCuenta;
+        model.ExisteEmpleadoConMismoDni = existeEmpleadoConMismoDni;
         return model;
     }
 
