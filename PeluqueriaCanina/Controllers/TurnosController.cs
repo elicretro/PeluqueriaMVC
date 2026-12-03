@@ -143,10 +143,10 @@ public class TurnosController : Controller
             ModelState.AddModelError("EmpleadoId", "El empleado seleccionado no es válido.");
         }
 
-        // 2. Validación de fecha pasada
-        if (turno.FechaHora < DateTime.Now)
+        // 2. La fecha del turno no puede ser anterior al día actual.
+        if (turno.FechaHora.Date < DateTime.Today)
         {
-            ModelState.AddModelError("FechaHora", "No se pueden programar turnos para fechas pasadas.");
+            ModelState.AddModelError("FechaHora", "No se pueden programar turnos con fecha anterior al día actual.");
         }
 
         // 3. Validación de rango de atención (08:00 a 19:00 hs)
@@ -291,14 +291,20 @@ public class TurnosController : Controller
             ModelState.AddModelError("EmpleadoId", "El empleado seleccionado no es válido.");
         }
 
-        // 2. Validación de rango de atención (08:00 a 19:00 hs)
+        // 2. La fecha del turno no puede ser anterior al día actual.
+        if (turno.FechaHora.Date < DateTime.Today)
+        {
+            ModelState.AddModelError("FechaHora", "No se pueden programar turnos con fecha anterior al día actual.");
+        }
+
+        // 3. Validación de rango de atención (08:00 a 19:00 hs)
         int hora = turno.FechaHora.Hour;
         if (hora < 8 || hora >= 19)
         {
             ModelState.AddModelError("FechaHora", "El horario del turno debe estar entre las 08:00 y las 19:00 hs.");
         }
 
-        // 3. Evitar solapamiento de horarios (excluyendo el turno actual que se está editando)
+        // 4. Evitar solapamiento de horarios (excluyendo el turno actual que se está editando)
         if (ModelState.IsValid)
         {
             DateTime inicioNuevo = turno.FechaHora;

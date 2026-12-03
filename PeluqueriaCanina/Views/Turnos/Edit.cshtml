@@ -26,6 +26,7 @@
                                    class="form-control"
                                    type="datetime-local"
                                    id="fechaHoraInput"
+                                   min="@DateTime.Today.ToString("yyyy-MM-dd")T00:00"
                                    value="@Model.FechaHora.ToString("yyyy-MM-ddTHH:mm")" />
                         }
                         else
@@ -120,6 +121,28 @@
         document.addEventListener("DOMContentLoaded", function () {
             const tipoServicioSelect = document.getElementById("tipoServicioSelect");
             const empleadoSelect = document.getElementById("empleadoSelect");
+            const fechaHoraInput = document.getElementById("fechaHoraInput");
+
+            if (fechaHoraInput && !fechaHoraInput.readOnly) {
+                function validarFechaMinima() {
+                    const hoy = new Date();
+                    const anio = hoy.getFullYear();
+                    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+                    const dia = String(hoy.getDate()).padStart(2, '0');
+                    const fechaActual = `${anio}-${mes}-${dia}`;
+                    const fechaSeleccionada = fechaHoraInput.value.slice(0, 10);
+
+                    fechaHoraInput.setCustomValidity(
+                        fechaSeleccionada && fechaSeleccionada < fechaActual
+                            ? "La fecha del turno no puede ser anterior al día actual."
+                            : ""
+                    );
+                }
+
+                fechaHoraInput.addEventListener("input", validarFechaMinima);
+                fechaHoraInput.addEventListener("change", validarFechaMinima);
+                fechaHoraInput.form.addEventListener("submit", validarFechaMinima);
+            }
 
             // Guardamos el ID del empleado que ya tiene asignado el turno actualmente
             const empleadoActualId = "@Model.EmpleadoId";

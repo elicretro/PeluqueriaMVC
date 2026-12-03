@@ -295,18 +295,30 @@
                 cargarEmpleados();
             }
 
-            const ahora = new Date();
+            const hoy = new Date();
 
-            const anio = ahora.getFullYear();
-            const mes = String(ahora.getMonth() + 1).padStart(2, '0');
-            const dia = String(ahora.getDate()).padStart(2, '0');
-            const horas = String(ahora.getHours()).padStart(2, '0');
-            const minutos = String(ahora.getMinutes()).padStart(2, '0');
+            const anio = hoy.getFullYear();
+            const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+            const dia = String(hoy.getDate()).padStart(2, '0');
 
             const fechaMinima =
-                `${anio}-${mes}-${dia}T${horas}:${minutos}`;
+                `${anio}-${mes}-${dia}T00:00`;
 
             inputFecha.min = fechaMinima;
+
+            function validarFechaMinima() {
+                const fechaSeleccionada = inputFecha.value.slice(0, 10);
+                const fechaActual = `${anio}-${mes}-${dia}`;
+                inputFecha.setCustomValidity(
+                    fechaSeleccionada && fechaSeleccionada < fechaActual
+                        ? "La fecha del turno no puede ser anterior al día actual."
+                        : ""
+                );
+            }
+
+            inputFecha.addEventListener("input", validarFechaMinima);
+            inputFecha.addEventListener("change", validarFechaMinima);
+            inputFecha.form.addEventListener("submit", validarFechaMinima);
 
             inputFecha.addEventListener("change", function() {
 
